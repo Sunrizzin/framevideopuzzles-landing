@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frame — Video Puzzles for iPhone</title>
+<meta name="description" content="Swap moving tiles to bring illustrated scenes to life. Try Frame, a quiet video puzzle game for iPhone.">
+<meta name="theme-color" content="#110e20">
+<link rel="canonical" href="https://framevideopuzzles.app/">
+<meta property="og:image" content="https://framevideopuzzles.app/sunset.jpg">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="frame.css">
+<header><a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">Frame</a><nav><a href="#scenes">Scenes</a><a href="#plus">Frame Plus</a><a href="#help">Support</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<p class="eyebrow">VIDEO PUZZLES FOR IPHONE</p>
+<h1>Piece together<br> a <em>moving</em> world.</h1>
+<p>Clouds drift. Balloons rise. Every tile keeps moving while you find its place.</p>
+<a class="cta" href="#demo">Try the puzzle <span aria-hidden="true">↘</span></a>
+<small>Coming to iPhone · iOS 26 or later</small>
+</div>
+<figure id="demo" aria-label="Playable video puzzle">
+<video src="sunset.mp4" muted playsinline loop preload="metadata" poster="sunset.jpg" hidden></video>
+<div id="board" aria-label="Sunset puzzle"></div>
+<figcaption><button id="motion" aria-label="Pause video">Ⅱ</button><span id="prompt" aria-live="polite">Tap two tiles to swap them</span><button id="again" aria-label="Shuffle tiles">↻</button></figcaption>
+</figure>
+</section>
+<section id="scenes">
+<p class="eyebrow">THE COLLECTIONS</p>
+<h2>Where will you wander?</h2>
+<div class="strip">
+<figure><img src="beacon.jpg" alt="A striped lighthouse on the coast" loading="lazy"><figcaption>Lighthouse</figcaption></figure>
+<figure><img src="pagoda.jpg" alt="A pagoda by a lake at sunrise" loading="lazy"><figcaption>Morning at the Pagoda</figcaption></figure>
+<figure><img src="reef.jpg" alt="Fish and coral under the sea" loading="lazy"><figcaption>Colorful Fins</figcaption></figure>
+<figure><img src="sky.jpg" alt="A flight of balloons over a canyon" loading="lazy"><figcaption>Sky Caravan</figcaption></figure>
+</div>
+</section>
+<section id="plus">
+<div><p class="eyebrow">FRAME PLUS</p><h2>Start with 12 free scenes.</h2></div>
+<div><p>Play on 3×3, 4×4 and 5×5 grids for free. Plus unlocks all 360 scenes across 30 collections and the 6×6 grid.</p><p>Choose monthly, yearly or lifetime access. The App Store shows prices in your currency before purchase.</p></div>
+</section>
+<section id="help"><p class="eyebrow">SUPPORT</p><h2>Help with Frame</h2>
+<details><summary>How do I play?</summary><p>Swap any two tiles by tapping them in turn. On iPhone, you can also drag one onto another. Tap the eye to see the complete scene.</p></details>
+<details><summary>Can I play offline?</summary><p>The first 12 scenes come with the game. Plus downloads additional scenes in groups of four. Reopening a completed scene may require a connection.</p></details>
+<details><summary>How do I restore a purchase?</summary><p>Sign in with the Apple Account you used for the purchase. Open Frame, tap the star and choose Restore purchases.</p></details>
+<details><summary>How do I manage my subscription?</summary><p>On iPhone, open Settings, tap your name, then Subscriptions and choose Frame. Monthly and yearly subscriptions renew until canceled. Lifetime is a single purchase.</p></details>
+<p>Need a hand? <a href="mailto:support@framevideopuzzles.app">support@framevideopuzzles.app</a></p>
+</section>
+</main>
+<footer><span>© 2026 Frame</span><a href="privacy.html">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></footer>
+<script src="puzzle.js"></script>
+</html>
