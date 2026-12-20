@@ -1,54 +1,68 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Frame — Video Puzzles for iPhone</title>
-<meta name="description" content="Solve moving puzzles offline. Frame creates scenes on your iPhone across 100 worlds. Play your first 20 puzzles free.">
-<meta name="theme-color" content="#110e20">
+<title>Frame — Video Puzzles for iPhone and iPad</title>
+<meta name="description" content="Piece together moving landscapes in Frame. Try a puzzle here, then explore 100 worlds offline on iPhone and iPad. Your first 20 puzzles are free.">
+<meta name="theme-color" content="#19142f">
 <link rel="canonical" href="https://framevideopuzzles.app/">
-<meta property="og:image" content="https://framevideopuzzles.app/sunset.jpg">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="frame.css?v=7">
-<header><a class="brand" href="./"><img src="icon.png" alt="" width="42" height="42">Frame</a><nav><a href="#scenes">Scenes</a><a href="#plus">Frame Plus</a><a href="#help">Support</a></nav></header>
-<main>
-<section class="hero">
+<meta property="og:image" content="https://framevideopuzzles.app/media/lit.jpg">
+<link rel="icon" href="media/mark.png">
+<link rel="stylesheet" href="frame.css?v=10">
+<script defer src="puzzle.js?v=10"></script>
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+</defs></svg>
+<div class="sky">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header><a class="brand" href="index.html"><img src="media/logo.png" alt="">Frame</a>
+<nav><a href="#scenes">Worlds</a><a href="#plus">Frame Plus</a><a href="#help">Support</a></nav>
+<button id="watch"><svg><use href="#play"/></svg>Watch trailer</button></header>
+<main class="hero">
 <div class="copy">
-<p class="eyebrow">VIDEO PUZZLES FOR IPHONE</p>
-<h1>Piece together<br> a <em>moving</em> world.</h1>
-<p>Follow a drifting cloud from tile to tile. Frame creates each animated puzzle on your iPhone, even offline.</p>
-<a class="cta" href="#demo">Try the web demo <span aria-hidden="true">↘</span></a>
-<small>Coming to iPhone · iOS 26 or later</small>
+<p class="eyebrow"><span aria-hidden="true">✦</span> Video puzzles for iPhone &amp; iPad</p>
+<h1>Piece together<br>a <em>living world.</em></h1>
+<p>Swap two tiles to help a traveler light the way. Watch the lighthouse come to life as a boat crosses the bay.</p>
+<button class="cta" id="start"><svg><use href="#play"/></svg><span>Play a puzzle</span></button>
+<small>Try it here in your browser</small>
 </div>
-<figure id="demo" aria-label="Playable video puzzle">
-<video src="sunset.mp4" muted playsinline loop preload="metadata" poster="sunset.jpg" hidden></video>
-<div id="board" aria-label="Sunset puzzle"></div>
-<figcaption><button id="motion" aria-label="Pause video">Ⅱ</button><span id="prompt" aria-live="polite">Tap two tiles to swap them</span><button id="again" aria-label="Shuffle tiles">↻</button></figcaption>
-<small class="demo-note">Web demo · The iPhone game generates its own scenes.</small>
+<figure id="demo" aria-label="Interactive lighthouse puzzle">
+<video id="waiting" loop muted playsinline preload="metadata" poster="media/light.jpg" src="media/wait.mp4" hidden></video>
+<video id="film" muted playsinline preload="metadata" poster="media/light.jpg" src="media/light.mp4" hidden></video>
+<div id="board" class="ready" role="group" aria-label="Lighthouse puzzle"></div>
+<noscript><img src="media/lit.jpg" alt="The lighthouse guides a boat home"><style>#board,#start,#watch,figcaption,.copy small,.toggle{display:none!important}</style></noscript>
+<figcaption><button id="motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button><span id="prompt" role="status">Light the lighthouse</span><button id="peek" aria-label="Show picture" hidden><svg><use href="#eye"/></svg></button><button id="again" aria-label="Shuffle tiles"><svg><use href="#reset"/></svg></button></figcaption>
 </figure>
-</section>
+</main>
+</div>
 <section id="scenes">
-<p class="eyebrow">INSIDE FRAME</p>
-<h2>Explore 100 worlds</h2>
-<p>Start with nine tiles. Watch the light shift as you play. Save your favorite scenes in the gallery and replay them anytime.</p>
-<div class="strip">
-<figure><img src="screen-01.jpg" alt="A three by three puzzle with cherry blossoms and a pagoda" loading="lazy"><figcaption>Swap two tiles</figcaption></figure>
-<figure><img src="screen-02.jpg" alt="A hint reveals lanterns above desert dunes" loading="lazy"><figcaption>Peek at the scene</figcaption></figure>
-<figure><img src="screen-04.jpg" alt="Snowy hills split into 25 moving tiles" loading="lazy"><figcaption>Try a 5×5 puzzle</figcaption></figure>
-<figure><img src="screen-05.jpg" alt="Gallery of completed landscapes" loading="lazy"><figcaption>Revisit your favorites</figcaption></figure>
+<p class="eyebrow">✦ &nbsp; Inside Frame</p>
+<h2>One traveler. <em>100 worlds.</em></h2>
+<p>Frame creates each puzzle on your device, even offline. Come back in another season and watch the light change.</p>
+<div class="stories">
+<figure><video playsinline muted loop preload="none" poster="media/Train.jpg" data-src="media/Train.mp4" aria-label="A traveler boards a train at sunset"></video><button class="toggle" aria-label="Play train scene"><svg><use href="#play"/></svg></button></figure>
+<figure><video playsinline muted loop preload="none" poster="media/Whale.jpg" data-src="media/Whale.mp4" aria-label="A whale wakes up as two tiles fall into place"></video><button class="toggle" aria-label="Play whale scene"><svg><use href="#play"/></svg></button></figure>
 </div>
 </section>
 <section id="plus">
-<div><p class="eyebrow">FRAME PLUS</p><h2>Play 20 puzzles free.</h2></div>
-<div><p>Your first 20 puzzles include 3×3, 4×4 and 5×5 grids. Frame Plus unlocks unlimited puzzles and the 6×6 grid. Want a different view? Tap the sparkles with Frame Plus to replace your current puzzle.</p><p>Choose monthly, yearly or lifetime access. The App Store shows prices in your currency before purchase.</p></div>
+<div><p class="eyebrow">✦ &nbsp; Frame Plus</p><h2>Your first 20 puzzles<br>are <em>free.</em></h2><small>Coming to iPhone and iPad · iOS 26 or iPadOS 26 and later</small></div>
+<div><p>Start with nine tiles and work up to 5×5. Save your favorite scenes in the gallery or share a short film.</p>
+<p>Frame Plus unlocks unlimited puzzles, a 6×6 grid and the option to create a different scene whenever you like.</p>
+<p>Choose a monthly or yearly subscription, or buy lifetime access once.</p></div>
 </section>
-<section id="help"><p class="eyebrow">SUPPORT</p><h2>Help with Frame</h2>
-<details><summary>How do I play?</summary><p>Swap any two tiles by tapping them in turn. On iPhone, you can also drag one onto another. Tap the eye to see the complete scene.</p></details>
-<details><summary>Can I play offline?</summary><p>Yes. Your iPhone creates new scenes locally and lets you replay saved puzzles offline. You need a connection for purchases, restoring purchases and Game Center.</p></details>
-<details><summary>How do I restore a purchase?</summary><p>Sign in with the Apple Account you used for the purchase. Open Frame, tap the star and choose Restore purchases.</p></details>
-<details><summary>How do I manage my subscription?</summary><p>On iPhone, open Settings, tap your name, then Subscriptions and choose Frame. Monthly and yearly subscriptions renew until canceled. Lifetime is a single purchase.</p></details>
+<section id="help"><p class="eyebrow">✦ &nbsp; Support</p><h2>Help with Frame</h2>
+<details><summary>How do I play?</summary><p>Tap two tiles or drag one onto another to swap them. Tap the eye to see the complete picture. Later puzzles introduce rotation and swaps between neighboring tiles.</p></details>
+<details><summary>Can I play offline?</summary><p>Yes. Frame creates puzzles on your iPhone or iPad. Purchases, purchase restoration and Game Center need an internet connection.</p></details>
+<details><summary>How do I restore a purchase?</summary><p>Sign in with the Apple Account you used for the purchase. Open Settings in Frame, choose Frame Plus and tap Restore purchases.</p></details>
+<details><summary>How do I manage my subscription?</summary><p>Open Settings on your device, tap your name, then Subscriptions and choose Frame. Monthly and yearly subscriptions renew until you cancel. Lifetime access is a single purchase.</p></details>
 <p>Need a hand? <a href="mailto:support@framevideopuzzles.app">support@framevideopuzzles.app</a></p>
 </section>
-</main>
 <footer><span>© 2026 Frame</span><a href="privacy.html">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></footer>
-<script src="puzzle.js"></script>
-</html>
+<dialog aria-label="Frame trailer"><button aria-label="Close trailer" id="close">×</button><video controls playsinline muted preload="none" src="media/story.mp4"></video></dialog>
+</body></html>
