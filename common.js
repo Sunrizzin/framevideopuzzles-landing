@@ -209,7 +209,7 @@ const Frame=(()=>{
  if(store&&listing.url.startsWith('https://apps.apple.com/')&&listing.badge){
  const a=document.createElement('a'),img=new Image()
  a.href=listing.url;img.alt='Download on the App Store';img.src=listing.badge
- img.onload=()=>{img.width=155;a.append(img);store.append(a);document.querySelectorAll('.availability').forEach(el=>el.hidden=true)}
+ img.onload=()=>{img.width=155;a.append(img);store.append(a);document.querySelector('#prelaunch').hidden=true}
  }
  return api
 })()

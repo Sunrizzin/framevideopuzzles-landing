@@ -49,7 +49,6 @@ body:has(dialog[open]){overflow:hidden}
 .horizon:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--deep),transparent 16%,transparent 75%,var(--ink));opacity:.8}
 .horizon .stageFilm :is(video,img){object-fit:cover}
 .horizon .bar{z-index:2}
-.walker{position:fixed;left:1%;width:min(5vw,70px);top:0;pointer-events:none;z-index:1}
 #discover figure{margin:0;min-width:0}
 #worldTitle{margin-top:12px;color:#ffdf9a}
 #listen{color:var(--gold);gap:10px}
@@ -60,9 +59,6 @@ body:has(dialog[open]){overflow:hidden}
 .devices img{width:100%;height:auto;box-shadow:var(--shadow)}
 .devices a+a{position:absolute;bottom:-4%;inset-inline-end:0;width:32%}
 .devices a+a img{border:4px solid #17142a;border-radius:12% / 6%}
-#homecoming{background:url(media/ridges.svg) bottom center / 100% auto no-repeat;padding-inline:5%}
-.traveler{width:150px;margin-bottom:18px}
-#homecoming>div:first-child{position:relative;z-index:1}
 .wrap a:not(.primary),.links button,.viewbar a{display:inline-flex;min-height:44px;align-items:center;color:var(--gold)}
 .policy a{max-width:100%}
 .paper .wrap a{color:#862810}
@@ -108,16 +104,11 @@ footer{padding-block:27px}
  #water:after{background:linear-gradient(#071327ed,#071327da 36%,#07132724 53%,#061329c9 74%,var(--deep))}
  #stage{padding:2svh 0 4svh}
  #picker{column-gap:13px;margin-top:8px}
- .walker{display:none}
  .rail .horizon{aspect-ratio:1.55}
  .rail .wrap{padding-top:38px}
  .tools{justify-content:center;margin-top:18px}
  #discover figure{grid-row:1}
  .devices{max-width:450px;margin-inline:auto}
- #homecoming{background-size:100% auto}
- #homecoming>div:first-child{display:flex;align-items:center;flex-wrap:wrap}
- .traveler{width:98px;margin:0}
- #homecoming h2{flex-basis:100%}
 }
 @media(max-width:480px){
  #watch{font-size:0;gap:0;width:46px;padding:0}
@@ -142,7 +133,6 @@ footer{padding-block:27px}
 @media(min-width:981px){:root:not(:lang(en)) header nav{gap:10px;font-size:14px}}
 .still *,.still *:before,.still *:after{animation:none!important;transition:none!important}
 .still::view-transition-group(*),.still::view-transition-old(*),.still::view-transition-new(*){animation:none!important}
-#homecoming{width:100%;padding-inline:max(6%,(100% - 1170px) / 2)}
 .devices a{width:100%}
 .devices img{aspect-ratio:3/4}
 .devices a+a img{aspect-ratio:450/978}
@@ -279,3 +269,46 @@ header .brand{min-height:44px}
  #filmstrip{grid-row:3;margin:0}
  .filmActions{grid-row:4}
 }
+
+/* The horizon extends beyond the square game frame. */
+#plus{padding-block:clamp(34px,5vw,74px);gap:clamp(26px,5vw,80px)}
+#plus h2{font-size:clamp(32px,3.8vw,54px);margin-bottom:20px}
+#plus h3{margin:18px 0 6px;font-size:clamp(24px,2.1vw,36px);color:var(--gold)}
+#plus p{font-size:clamp(16px,1.35vw,21px);line-height:1.45}
+#plus .devices{max-width:435px;justify-self:center;width:95%}
+#homecoming{text-align:center;background:var(--deep);isolation:isolate}
+.vista{position:relative;overflow:hidden;background:linear-gradient(#3a385a,#cc9094 42%,#955778 56%,#80d3cb 57%,#3b758b 78%,#192e48)}
+.vista:before,.vista:after{content:'';position:absolute;inset:0;pointer-events:none}
+.vista:before{background:url(media/ridges.svg) center 72%/100% 58% no-repeat;opacity:.76}
+.vista:after{background:linear-gradient(var(--ink),transparent 13%,transparent 86%,var(--deep))}
+.vista .screen{width:min(100%,max(34vw,min(78svh,940px)));margin:auto;border-radius:0;box-shadow:none}
+.vista .stageFilm :is(video,img){mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent)}
+.vista .bar{z-index:2;bottom:6%}
+.invitation{padding:24px 18px 46px;position:relative}
+.invitation .signature{display:flex;align-items:center;justify-content:center;gap:14px;margin:0;font-size:clamp(42px,5vw,70px);transition:opacity .55s,transform .6s}
+.invitation .signature img{width:1em;height:1em}
+#homecoming:not(.illuminated):has(.playing) .signature{opacity:.18;transform:translateY(7px)}
+#homecoming.illuminated .signature{color:#ffebbe}
+#homecoming .availability{margin:12px auto 4px;color:#eddfd7}
+#homecoming .social,.revisit{display:flex;align-items:center;justify-content:center;gap:8px 22px;flex-wrap:wrap}
+#homecoming a,.traveler{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-decoration:underline;text-underline-offset:5px}
+#homecoming .social a{color:white;font-weight:800}
+.revisit{margin-top:12px;font-size:16px}
+#store:not(:empty){margin-top:16px}
+#store img{height:auto}
+@media(max-width:660px){
+ .vista .stageFilm :is(video,img){mask-image:none}
+ .vista:after{background:none}
+ .vista .screen{width:100%}
+ #plus .devices{width:74%;margin-bottom:16px}
+}
+.vista{background:var(--deep) url(media/bay-wings.svg) center/300% 100% no-repeat;background-size:min(300%,max(102vw,min(234svh,2820px))) 100%}
+.vista:before{inset:0;background:url(media/grain.svg);opacity:.07}
+.vista .screen{background:transparent}
+.vista:after{background:linear-gradient(var(--ink),transparent 10%,transparent 90%,var(--deep))}
+@media(min-width:661px){.vista .stageFilm :is(video,img){mask-image:linear-gradient(90deg,transparent,#000 9%,#000 92%,transparent)}}
+
+#homecoming.illuminated #store:not(:empty){animation:inviteStore .54s ease-out}
+@keyframes inviteStore{from{transform:translateY(6px);opacity:.55}}
+#filmstrip img:not([src]){visibility:hidden}
+#filmstrip button{background:#20324a}

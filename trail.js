@@ -11,11 +11,17 @@
   const covers=galleryWorlds.map((world,i)=>{
    const b=document.createElement('button'),img=new Image()
    img.alt='';img.loading='lazy';img.decoding='async'
-   img.src='press/covers/'+i+'.webp?v=2'
+   img.dataset.src='press/covers/'+i+'.webp?v=2'
    b.append(img);b.onclick=()=>select(i)
    one('#filmstrip').append(b)
    return b
   })
+  const nearGallery=new IntersectionObserver(([entry])=>{
+   if(!entry.isIntersecting)return
+   covers.forEach(b=>{b.firstChild.src=b.firstChild.dataset.src})
+   nearGallery.disconnect()
+  },{rootMargin:'380px'})
+  nearGallery.observe(one('#filmstrip'))
   function label(){
    film.setAttribute('aria-label',title.textContent=Frame.t(galleryWorlds[current][1]))
    covers.forEach((b,i)=>{
@@ -50,10 +56,31 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
   one('#watch').addEventListener('click',()=>audio.pause())
   const final=one('#beacon')
-  traveler.onclick=()=>{
-   final.currentTime=0;final.play().catch(()=>{})
-   if(Frame.motion())traveler.animate([{transform:'translateX(0)'},{transform:'translateX(28px) rotate(5deg)'},{transform:'translateX(0)'}],{duration:1100})
+  one('#prelaunch .social').append(...Array.from(footer.querySelectorAll('.social a'),link=>link.cloneNode(true)))
+  const ending=one('#homecoming')
+  // Frame 195 at 30 fps is the first frame with the beacon switched on.
+  let seen=false
+  const reveal=()=>{
+   if(final.currentTime>=6.5||final.ended)seen=true
+   ending.classList.toggle('illuminated',seen||final.paused||!Frame.motion())
   }
+  for(const name of ['playing','pause','timeupdate','ended','error'])final.addEventListener(name,reveal)
+  if(final.requestVideoFrameCallback){
+   const check=(_,frame)=>{
+    if(frame.mediaTime>=6.5){seen=true;reveal()}
+    else final.requestVideoFrameCallback(check)
+   }
+   final.requestVideoFrameCallback(check)
+  }
+  traveler.onclick=()=>{
+   seen=true;reveal()
+   final.currentTime=0;final.play().catch(reveal)
+   final.scrollIntoView({block:'center',behavior:Frame.motion()?'smooth':'instant'})
+  }
+  const action=one('.invitation')
+  new IntersectionObserver(([entry])=>{
+   if(entry.isIntersecting&&!seen)reveal()
+  }).observe(action)
   const rail=one('.rail')
   function scrollCoast(){
    const offset=Frame.motion()?Math.max(-1,Math.min(1,rail.getBoundingClientRect().top/innerHeight)):0
