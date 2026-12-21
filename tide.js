@@ -33,12 +33,18 @@ function labels(){
  $('#reset').setAttribute('aria-label',words.playAgain)
  $('#next').textContent=words.next+' →'
  $('.exit').textContent=words.backToPuzzle
- tabs.forEach((b,i)=>{b.textContent=Frame.t(scenes[i][0]);b.classList.toggle('won',won.has(i))})
+ tabs.forEach((b,i)=>{b.lastChild.textContent=Frame.t(scenes[i][0]);b.classList.toggle('won',won.has(i))
+ b.setAttribute('aria-label',b.lastChild.textContent+(won.has(i)?' · '+words.solved:''))})
  title()
 }
 const movie=document.createElement('video');movie.muted=true;movie.loop=true;movie.playsInline=true;movie.hidden=true;document.body.append(movie)
 const tabs=scenes.map(([name],i)=>{
- const b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(index!==i)load(i)}
+ const b=document.createElement('button');const thumb=document.createElement('canvas'),caption=document.createElement('span')
+ thumb.width=thumb.height=144
+ const still=new Image()
+ still.onload=()=>{b.still=still;if(i!==index||movie.readyState<2)thumb.getContext('2d').drawImage(still,0,0,144,144)}
+ still.src='press/covers/'+(i+2)+'.webp?v=2'
+ b.append(thumb,caption);b.onclick=()=>{if(index!==i)load(i)}
  $('#picker').append(b);return b
 })
 const finish=$('#finish'),big=finish.querySelector('video'),won=new Set(saved.won||[])
@@ -47,7 +53,7 @@ function scenery(){
  const sky=$('#water')
  const prev=[...sky.children]
  const layer=document.createElement('div')
- layer.innerHTML=[0,1,3].map(n=>'<img alt="" src="scenery/'+index+'-'+n+(n?'.png':'.jpg')+'">').join('')
+ layer.innerHTML=[0,3].map(n=>'<img alt="" src="scenery/'+index+'-'+n+(n?'.png':'.jpg')+'">').join('')
  sky.append(layer)
  Promise.all([...layer.children].map(im=>im.decode().catch(()=>{}))).then(()=>{
   if(!layer.isConnected)return
@@ -95,6 +101,7 @@ function warm(){
 movie.oncanplay=()=>{clearTimeout(timer);timer=setTimeout(warm,1800)}
 function paint(){
  const src=movie.readyState>=2?movie:source
+ if(src.videoWidth||src.naturalWidth)tabs[index].firstChild.getContext('2d').drawImage(src,0,0,144,144)
  const w=(src.videoWidth||src.naturalWidth)/size
  if(!w)return
  tiles.forEach((b,i)=>{
@@ -211,6 +218,7 @@ function load(i){
   current.animate([{opacity:1},{opacity:0}],{duration:480}).onfinish=()=>current.remove()
  }
 
+ if(index!=null&&tabs[index].still)tabs[index].firstChild.getContext('2d').drawImage(tabs[index].still,0,0,144,144)
  index=i;makeTiles();scenery();const [,one,two,file,,,cls]=scenes[i]
  document.body.className=cls
  labels()
@@ -309,3 +317,10 @@ board.addEventListener('keydown',e=>{
 window.addEventListener('frame-lang',()=>{labels();render();sync()})
 window.addEventListener('frame-motion',()=>{reduce=!Frame.motion();playing=!reduce;sync()})
 load(scenes[saved.current]?saved.current:0)
+if(!reduce&&!Frame.get('introduced',false)){
+ Frame.save('introduced',true)
+ const entrances=tiles.map((b,i)=>b.animate([{opacity:.35,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:285,delay:(i%size+Math.floor(i/size))*24,fill:'backwards',easing:'ease-out'}))
+ const stop=()=>entrances.forEach(a=>a.cancel())
+ board.addEventListener('pointerdown',stop,{once:true})
+ board.addEventListener('keydown',stop,{once:true})
+}

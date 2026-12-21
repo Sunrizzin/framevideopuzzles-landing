@@ -180,3 +180,36 @@ header .brand{min-height:44px}
 #peek[aria-pressed=true]{color:#241b2e;background:#ffdf9a}
 #board button.held canvas{transform:scale(.94)}
 #take{word-break:normal;overflow-wrap:normal}
+
+/* Chapter selector */
+#progress{display:block;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#scenes{min-height:94svh}
+#stage{padding-bottom:5svh}
+#platform{font-size:clamp(14px,1.1vw,18px);color:#c6d9ea;margin:20px 0 0}
+#demo h1{margin-top:12px}
+#picker{align-items:flex-start;gap:18px}
+#picker button{flex-direction:column;gap:7px;max-width:31%;font-size:14px;line-height:1.16;overflow-wrap:anywhere;min-width:50px}
+#picker canvas{width:clamp(54px,5vw,82px);height:auto;aspect-ratio:1;border-radius:17%;opacity:.8;clip-path:polygon(0 0,49% 0,49% 49%,51% 49%,51% 0,100% 0,100% 49%,51% 49%,51% 51%,100% 51%,100% 100%,51% 100%,51% 51%,49% 51%,49% 100%,0 100%,0 51%,49% 51%,49% 49%,0 49%)}
+#picker .won canvas{clip-path:none}
+#picker button[aria-current=true] canvas{opacity:1}
+#picker button[aria-current=true]:after{inset:-4px auto auto 50%;width:calc(clamp(54px,5vw,82px) + 8px);height:auto;aspect-ratio:1;transform:translateX(-50%);border:2px solid currentColor;border-radius:20%;background:none}
+#picker button.won:before{content:'✓';position:absolute;top:-3px;left:calc(50% + 12px);background:#ffdf9a;color:#161731;font-weight:900;border-radius:50%;width:20px;line-height:20px;z-index:2}
+#water>div img{filter:brightness(.68);scale:1.16;transform-origin:20% 30%}
+@media(max-width:740px),(max-aspect-ratio:4/5){
+ #platform{margin:0 0 4px;font-size:13px}
+ #demo h1{margin-top:4px}
+ #picker{margin-top:24px;justify-content:center;max-width:100%}
+ #stage{padding-bottom:3svh}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #platform{margin:6px 0 0;font-size:12px}
+ #picker{margin:0}
+ #picker button{font-size:12px;gap:4px}
+ #picker canvas{width:40px}
+ #picker button[aria-current=true]:after{width:48px}
+ #stage{padding-bottom:8px}
+}
+#stage #picker{width:100%;flex-wrap:nowrap;gap:clamp(7px,1.3vw,18px)}
+#stage #picker button{max-width:calc((100% - 36px) / 3);min-width:min(24%,72px)}
+#stage #picker span{padding-top:2px}
+@media(max-height:700px) and (orientation:portrait){#stage #picker{margin-top:12px}#stage .tools{margin-top:10px}#stage #guide{margin-bottom:10px}#stage #board{max-width:43svh}}
