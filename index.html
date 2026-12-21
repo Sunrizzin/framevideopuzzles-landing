@@ -35,10 +35,13 @@
 </section>
 <section class="wrap feature" id="discover">
  <div><h2>Choose a world</h2><p>The game creates each scene on your device. Explore 100 worlds, even without an internet connection.</p>
- <button class="primary" id="random">Try another world</button>
+ <div id="filmstrip" role="group" aria-label="World gallery"></div>
+ <div class="filmActions"><button id="previous" aria-label="Previous world" disabled>←</button><button class="primary" id="random">Try another world</button></div>
  <p><a href="press/index.html#worlds">Explore all twelve films</a></p>
- <button id="listen">Listen to the piano</button><audio preload="none" src="media/piano.m4a"></audio>
- <small data-english>Cheryl Mcc Music · Cozy Casual Piano Moments</small></div>
+ <div class="track"><button id="listen">Listen to the piano</button><audio preload="none" src="media/piano.m4a"></audio>
+ <span data-english>Water Reflections</span><time dir="ltr">0:00 / 0:18</time>
+ <progress max="18" value="0" aria-hidden="true"></progress>
+ <small data-english>Cheryl Mcc Music · Cozy Casual Piano Moments</small></div></div>
  <figure><video class="film" id="discovery" muted playsinline loop preload="none" poster="press/covers/6.webp" src="press/loops/a-curious-fox.mp4"></video><figcaption id="worldTitle" aria-live="polite"></figcaption></figure>
 </section>
 <section class="wrap feature" id="plus">

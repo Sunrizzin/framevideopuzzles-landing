@@ -120,7 +120,7 @@ function scenery(){
  })
 }
 window.addEventListener('scroll',()=>{
- if(!reduce&&scrollY<=innerHeight+100)$('#water').style.setProperty('--shift',Math.min(scrollY,900)+'px')
+ $('#water').style.setProperty('--shift',(reduce?0:Math.min(scrollY,innerHeight)*90/innerHeight)+'px')
 },{passive:true})
 const shot=$('.shot'),still=shot.querySelector('canvas'),endBar=$('.ending')
 let revealTimer
