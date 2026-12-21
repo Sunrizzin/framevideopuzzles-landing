@@ -50,7 +50,7 @@ dialog video{display:block;max-height:85svh;max-width:94vw}
  .brand{font-size:27px;gap:8px}.brand img{width:36px;height:36px}
  #watch{padding:0 14px;gap:6px;min-height:44px}
  #stage{display:flex;flex-direction:column;text-align:center;gap:0;padding:2svh 0 7svh;width:90%}
- article{display:contents}h1{font-size:min(10.6vw,72px);margin:0 0 12px}
+ #demo{display:contents}h1{font-size:min(10.6vw,72px);margin:0 0 12px}
  h1 span{display:inline}
  #guide{font-size:clamp(16px,4.25vw,21px);text-wrap:balance;margin:0 0 22px}
  #board{order:2;width:min(100%,50svh)}

@@ -10,7 +10,11 @@ const dictionary={
     "scene.5": "الشعاب المرجانية",
     "scene.10": "إضاءة",
     "scene.6": "المدار",
-    "solved": "حلت"
+    "solved": "حلت",
+    "turnHelp": "اضغط على قطعة لتدويرها 90° مع عقارب الساعة.",
+    "nearHelp": "بدّل قطعتين تشتركان في ضلع.",
+    "swapToSolve": "تبادل البلاط لإكمال اللوحة",
+    "instructions": "اضغط على قطعتين بالتتابع أو اسحب إحداهما فوق الأخرى."
   },
   "bn": {
     "welcomeSwap": "চিহ্নিত টুকরো দুটি অদলবদল করুন",
@@ -23,7 +27,11 @@ const dictionary={
     "scene.5": "রিস",
     "scene.10": "ল্যান্টারন",
     "scene.6": "কক্ষপথ",
-    "solved": "সমাধান!"
+    "solved": "সমাধান!",
+    "turnHelp": "ঘড়ির কাঁটার দিকে 90° ঘোরাতে টুকরোটিতে ট্যাপ করুন।",
+    "nearHelp": "পাশ দিয়ে যুক্ত দুটি টুকরো অদলবদল করুন।",
+    "swapToSolve": "আঁকা শেষ করতে টাইলস আদান-প্রদান করুন",
+    "instructions": "পরপর দুটি টুকরোতে ট্যাপ করুন বা একটি অন্যটির ওপর টানুন।"
   },
   "ca": {
     "welcomeSwap": "Intercanvia les dues peces ressaltades",
@@ -36,7 +44,11 @@ const dictionary={
     "scene.5": "Escull",
     "scene.10": "Llanteres",
     "scene.6": "Òrbita",
-    "solved": "Resolt!"
+    "solved": "Resolt!",
+    "turnHelp": "Toca una peça per girar-la 90° a la dreta.",
+    "nearHelp": "Intercanvia dues peces que comparteixin un costat.",
+    "swapToSolve": "Intercanvieu les fitxes per completar el dibuix",
+    "instructions": "Toca dues peces seguides o arrossega’n una sobre l’altra."
   },
   "cs": {
     "welcomeSwap": "Prohoďte dva zvýrazněné dílky",
@@ -49,7 +61,11 @@ const dictionary={
     "scene.5": "Útes",
     "scene.10": "Lucerny",
     "scene.6": "Oběžné dráze",
-    "solved": "Vyřešeno!"
+    "solved": "Vyřešeno!",
+    "turnHelp": "Klepnutím otočíte dílek o 90° doprava.",
+    "nearHelp": "Prohoďte dva dílky se společnou hranou.",
+    "swapToSolve": "Swap dlaždice k dokončení obrazu",
+    "instructions": "Klepněte postupně na dva dílky nebo přetáhněte jeden na druhý."
   },
   "da": {
     "welcomeSwap": "Byt de to markerede brikker",
@@ -62,7 +78,11 @@ const dictionary={
     "scene.5": "Rev",
     "scene.10": "Lanterne",
     "scene.6": "Kredsløb",
-    "solved": "Løst!"
+    "solved": "Løst!",
+    "turnHelp": "Tryk på en brik for at dreje den 90° med uret.",
+    "nearHelp": "Byt to brikker med en fælles kant.",
+    "swapToSolve": "Swap fliser til at fuldføre maleriet",
+    "instructions": "Tryk på to brikker efter hinanden, eller træk den ene hen på den anden."
   },
   "de": {
     "welcomeSwap": "Tausche die beiden markierten Teile",
@@ -75,7 +95,11 @@ const dictionary={
     "scene.5": "Riff",
     "scene.10": "Laternen",
     "scene.6": "Umlaufbahn",
-    "solved": "Geschafft!"
+    "solved": "Geschafft!",
+    "turnHelp": "Tippe auf ein Teil, um es um 90° nach rechts zu drehen.",
+    "nearHelp": "Tausche zwei Teile mit gemeinsamer Kante.",
+    "swapToSolve": "Tausche Teile, um das Bild zu vervollständigen",
+    "instructions": "Tippe nacheinander auf zwei Teile oder ziehe eins auf das andere."
   },
   "el": {
     "welcomeSwap": "Αντάλλαξε τα δύο επισημασμένα κομμάτια",
@@ -88,7 +112,11 @@ const dictionary={
     "scene.5": "Υφάλου",
     "scene.10": "Φανάρια",
     "scene.6": "Τροχιά",
-    "solved": "Λύθηκε!"
+    "solved": "Λύθηκε!",
+    "turnHelp": "Πάτησε ένα κομμάτι για να γυρίσει 90° δεξιόστροφα.",
+    "nearHelp": "Αντάλλαξε δύο κομμάτια με κοινή πλευρά.",
+    "swapToSolve": "Ανταλλάξτε πλακάκια για να ολοκληρώσετε τη ζωγραφική",
+    "instructions": "Πάτησε δύο κομμάτια διαδοχικά ή σύρε το ένα πάνω στο άλλο."
   },
   "en-AU": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -101,7 +129,11 @@ const dictionary={
     "scene.5": "Reef",
     "scene.10": "Lanterns",
     "scene.6": "Orbit",
-    "solved": "Solved!"
+    "solved": "Solved!",
+    "turnHelp": "Tap a tile to turn it 90° clockwise.",
+    "nearHelp": "Swap two tiles that share an edge.",
+    "swapToSolve": "Swap tiles to complete the painting",
+    "instructions": "Tap two tiles one by one or drag one onto another."
   },
   "en-CA": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -114,7 +146,11 @@ const dictionary={
     "scene.5": "Reef",
     "scene.10": "Lanterns",
     "scene.6": "Orbit",
-    "solved": "Solved!"
+    "solved": "Solved!",
+    "turnHelp": "Tap a tile to turn it 90° clockwise.",
+    "nearHelp": "Swap two tiles that share an edge.",
+    "swapToSolve": "Swap tiles to complete the painting",
+    "instructions": "Tap two tiles one by one or drag one onto another."
   },
   "en-GB": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -127,7 +163,11 @@ const dictionary={
     "scene.5": "Reef",
     "scene.10": "Lanterns",
     "scene.6": "Orbit",
-    "solved": "Solved!"
+    "solved": "Solved!",
+    "turnHelp": "Tap a tile to turn it 90° clockwise.",
+    "nearHelp": "Swap two tiles that share an edge.",
+    "swapToSolve": "Swap tiles to complete the painting",
+    "instructions": "Tap two tiles one by one or drag one onto another."
   },
   "en": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -140,7 +180,11 @@ const dictionary={
     "scene.5": "Reef",
     "scene.10": "Lanterns",
     "scene.6": "Orbit",
-    "solved": "Solved!"
+    "solved": "Solved!",
+    "turnHelp": "Tap a tile to turn it 90° clockwise.",
+    "nearHelp": "Swap two tiles that share an edge.",
+    "swapToSolve": "Swap tiles to complete the painting",
+    "instructions": "Tap two tiles one by one or drag one onto another."
   },
   "es-MX": {
     "welcomeSwap": "Intercambia las dos piezas resaltadas",
@@ -153,7 +197,11 @@ const dictionary={
     "scene.5": "Arrecife",
     "scene.10": "Farolillos",
     "scene.6": "Órbita",
-    "solved": "¡Resuelto!"
+    "solved": "¡Resuelto!",
+    "turnHelp": "Toca una pieza para girarla 90° a la derecha.",
+    "nearHelp": "Intercambia dos piezas que compartan un lado.",
+    "swapToSolve": "Intercambia piezas para completar el cuadro",
+    "instructions": "Toca dos piezas seguidas o arrastra una sobre otra."
   },
   "es": {
     "welcomeSwap": "Intercambia las dos piezas resaltadas",
@@ -166,7 +214,11 @@ const dictionary={
     "scene.5": "Arrecife",
     "scene.10": "Farolillos",
     "scene.6": "Órbita",
-    "solved": "¡Resuelto!"
+    "solved": "¡Resuelto!",
+    "turnHelp": "Toca una pieza para girarla 90° a la derecha.",
+    "nearHelp": "Intercambia dos piezas que compartan un lado.",
+    "swapToSolve": "Intercambia piezas para completar el cuadro",
+    "instructions": "Toca dos piezas seguidas o arrastra una sobre otra."
   },
   "fi": {
     "welcomeSwap": "Vaihda korostettujen palojen paikat",
@@ -179,7 +231,11 @@ const dictionary={
     "scene.5": "Riutta",
     "scene.10": "Lyhdyt",
     "scene.6": "Kiertorata",
-    "solved": "Ratkaistu!"
+    "solved": "Ratkaistu!",
+    "turnHelp": "Napauta palaa, niin se kääntyy 90° myötäpäivään.",
+    "nearHelp": "Vaihda kahden yhteisen reunan jakavan palan paikat.",
+    "swapToSolve": "Swap laatat täydentää maalauksen",
+    "instructions": "Napauta kahta palaa peräkkäin tai vedä pala toisen päälle."
   },
   "fr-CA": {
     "welcomeSwap": "Échangez les deux pièces en surbrillance",
@@ -192,7 +248,11 @@ const dictionary={
     "scene.5": "Récif",
     "scene.10": "Lanternes",
     "scene.6": "Orbite",
-    "solved": "Bravo !"
+    "solved": "Bravo !",
+    "turnHelp": "Touchez une pièce pour la tourner de 90° vers la droite.",
+    "nearHelp": "Échangez deux pièces qui ont un côté commun.",
+    "swapToSolve": "Échangez les pièces pour reconstituer le tableau",
+    "instructions": "Touchez deux pièces à la suite ou faites glisser l’une sur l’autre."
   },
   "fr": {
     "welcomeSwap": "Échangez les deux pièces en surbrillance",
@@ -205,7 +265,11 @@ const dictionary={
     "scene.5": "Récif",
     "scene.10": "Lanternes",
     "scene.6": "Orbite",
-    "solved": "Bravo !"
+    "solved": "Bravo !",
+    "turnHelp": "Touchez une pièce pour la tourner de 90° vers la droite.",
+    "nearHelp": "Échangez deux pièces qui ont un côté commun.",
+    "swapToSolve": "Échangez les pièces pour reconstituer le tableau",
+    "instructions": "Touchez deux pièces à la suite ou faites glisser l’une sur l’autre."
   },
   "gu": {
     "welcomeSwap": "બે ચિહ્નિત ટુકડા અદલાબદલી કરો",
@@ -218,7 +282,11 @@ const dictionary={
     "scene.5": "રેફ",
     "scene.10": "લાન્ટર્ન્સ",
     "scene.6": "કક્ષિકા",
-    "solved": "ઉકેલાયેલ!"
+    "solved": "ઉકેલાયેલ!",
+    "turnHelp": "ઘડિયાળની દિશામાં 90° ફેરવવા ટુકડા પર ટૅપ કરો.",
+    "nearHelp": "એક ધારથી જોડાયેલા બે ટુકડા બદલો.",
+    "swapToSolve": "ચિત્રકામ પૂરુ કરવા માટે તકતીઓ બદલો",
+    "instructions": "બે ટુકડા પર વારાફરતી ટૅપ કરો અથવા એકને બીજા પર ખેંચો."
   },
   "he": {
     "welcomeSwap": "החליפו בין שני החלקים המודגשים",
@@ -231,7 +299,11 @@ const dictionary={
     "scene.5": "שונית",
     "scene.10": "פנסים",
     "scene.6": "מסלול",
-    "solved": "פתרתי!"
+    "solved": "פתרתי!",
+    "turnHelp": "הקישו על חלק כדי לסובב אותו 90° עם כיוון השעון.",
+    "nearHelp": "החליפו בין שני חלקים עם צלע משותפת.",
+    "swapToSolve": "החלף אריחים כדי להשלים את הציור",
+    "instructions": "הקישו על שני חלקים בזה אחר זה או גררו אחד על השני."
   },
   "hi": {
     "welcomeSwap": "दोनों चिह्नित टुकड़ों की जगह बदलें",
@@ -244,7 +316,11 @@ const dictionary={
     "scene.5": "रिफ",
     "scene.10": "लैंटेन",
     "scene.6": "कक्षा",
-    "solved": "हल हो गया!"
+    "solved": "हल हो गया!",
+    "turnHelp": "टुकड़े को घड़ी की दिशा में 90° घुमाने के लिए टैप करें।",
+    "nearHelp": "एक किनारे से जुड़े दो टुकड़ों की जगह बदलें।",
+    "swapToSolve": "चित्रण पूरा करने के लिये टाइल बदलें",
+    "instructions": "दो टुकड़ों पर बारी-बारी से टैप करें या एक को दूसरे पर खींचें।"
   },
   "hr": {
     "welcomeSwap": "Zamijeni dvije označene pločice",
@@ -257,7 +333,11 @@ const dictionary={
     "scene.5": "Greben",
     "scene.10": "Lanterne",
     "scene.6": "Orbitalni period",
-    "solved": "Rešeno!"
+    "solved": "Rešeno!",
+    "turnHelp": "Dodirni pločicu za okret za 90° udesno.",
+    "nearHelp": "Zamijeni dvije pločice koje dijele stranicu.",
+    "swapToSolve": "Zamjena pločice za dovršetak slike",
+    "instructions": "Dodirni dvije pločice zaredom ili povuci jednu na drugu."
   },
   "hu": {
     "welcomeSwap": "Cseréld fel a két kiemelt darabot",
@@ -270,7 +350,11 @@ const dictionary={
     "scene.5": "Zátony",
     "scene.10": "Lámpák",
     "scene.6": "Pályája",
-    "solved": "Megoldott!"
+    "solved": "Megoldott!",
+    "turnHelp": "Koppints egy darabra, hogy 90°-kal jobbra forduljon.",
+    "nearHelp": "Cserélj fel két közös élű darabot.",
+    "swapToSolve": "Cserélje ki a csempe, hogy töltse ki a festmény",
+    "instructions": "Koppints két darabra egymás után, vagy húzd az egyiket a másikra."
   },
   "id": {
     "welcomeSwap": "Tukar posisi kedua keping yang disorot",
@@ -283,7 +367,11 @@ const dictionary={
     "scene.5": "Terumbu karang",
     "scene.10": "Lantern",
     "scene.6": "Orbit",
-    "solved": "Terpecahkan!"
+    "solved": "Terpecahkan!",
+    "turnHelp": "Ketuk keping untuk memutarnya 90° searah jarum jam.",
+    "nearHelp": "Tukar dua keping yang berbagi sisi.",
+    "swapToSolve": "Tukar ubin untuk menyelesaikan lukisan",
+    "instructions": "Ketuk dua keping bergantian atau seret satu ke atas yang lain."
   },
   "it": {
     "welcomeSwap": "Scambia le due tessere evidenziate",
@@ -296,7 +384,11 @@ const dictionary={
     "scene.5": "Barriera corallina",
     "scene.10": "Lanterne",
     "scene.6": "Orbita",
-    "solved": "Risolto!"
+    "solved": "Risolto!",
+    "turnHelp": "Tocca una tessera per ruotarla di 90° a destra.",
+    "nearHelp": "Scambia due tessere con un lato in comune.",
+    "swapToSolve": "Scambia le tessere per ricomporre il quadro",
+    "instructions": "Tocca due tessere in sequenza o trascina una sull’altra."
   },
   "ja": {
     "welcomeSwap": "光っている2枚を入れ替えましょう",
@@ -309,7 +401,11 @@ const dictionary={
     "scene.5": "サンゴ礁",
     "scene.10": "提灯",
     "scene.6": "軌道",
-    "solved": "完成！"
+    "solved": "完成！",
+    "turnHelp": "ピースをタップすると右に90度回転します。",
+    "nearHelp": "辺を共有するピースを入れ替えます。",
+    "swapToSolve": "ピースを入れ替えて絵を完成させましょう",
+    "instructions": "2つのピースを順にタップするか、一方をもう一方にドラッグします。"
   },
   "kn": {
     "welcomeSwap": "ಗುರುತಿಸಿದ ಎರಡು ತುಣುಕುಗಳ ಸ್ಥಾನ ಬದಲಿಸಿ",
@@ -322,7 +418,11 @@ const dictionary={
     "scene.5": "ರಿಫ್",
     "scene.10": "ಲ್ಯಾಂಟರ್ನ್ಗಳು",
     "scene.6": "ಕಕ್ಷೆ",
-    "solved": "ಬಗೆಹರಿದಿದೆ!"
+    "solved": "ಬಗೆಹರಿದಿದೆ!",
+    "turnHelp": "ಬಲಕ್ಕೆ 90° ತಿರುಗಿಸಲು ತುಣುಕನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
+    "nearHelp": "ಒಂದು ಅಂಚು ಹಂಚಿಕೊಳ್ಳುವ ಎರಡು ತುಣುಕುಗಳನ್ನು ಬದಲಿಸಿ.",
+    "swapToSolve": "ಚಿತ್ರವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಟೈಲ್ ಗಳನ್ನು ಬದಲಾಯಿಸು",
+    "instructions": "ಎರಡು ತುಣುಕುಗಳನ್ನು ಒಂದೊಂದಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಒಂದನ್ನು ಇನ್ನೊಂದರ ಮೇಲೆ ಎಳೆಯಿರಿ."
   },
   "ko": {
     "welcomeSwap": "강조된 두 조각을 서로 바꾸세요",
@@ -335,7 +435,11 @@ const dictionary={
     "scene.5": "산호초",
     "scene.10": "등불",
     "scene.6": "궤도",
-    "solved": "완성!"
+    "solved": "완성!",
+    "turnHelp": "조각을 탭하면 오른쪽으로 90도 돌아가요.",
+    "nearHelp": "한 변이 맞닿은 두 조각을 바꾸세요.",
+    "swapToSolve": "조각을 바꿔 그림을 완성하세요",
+    "instructions": "두 조각을 차례로 탭하거나 한 조각을 다른 조각 위로 드래그하세요."
   },
   "ml": {
     "welcomeSwap": "അടയാളപ്പെടുത്തിയ രണ്ടു കഷണങ്ങൾ പരസ്പരം മാറ്റുക",
@@ -348,7 +452,11 @@ const dictionary={
     "scene.5": "റിഫ്",
     "scene.10": "ലാന്‍ററുകള്‍",
     "scene.6": "കാന്തികവലയം",
-    "solved": "പ്രശ്നം പരിഹരിക്കപ്പെട്ടു!"
+    "solved": "പ്രശ്നം പരിഹരിക്കപ്പെട്ടു!",
+    "turnHelp": "വലത്തേക്ക് 90° തിരിക്കാൻ കഷണത്തിൽ തൊടുക.",
+    "nearHelp": "ഒരു വശം പങ്കിടുന്ന രണ്ടു കഷണങ്ങൾ പരസ്പരം മാറ്റുക.",
+    "swapToSolve": "ചിത്രം പൂര്‍ത്തീകരിക്കുവാന്‍ ടൈലുകള്‍ മാറുക",
+    "instructions": "രണ്ട് കഷണങ്ങളിൽ തുടർച്ചയായി തൊടുക അല്ലെങ്കിൽ ഒന്ന് മറ്റൊന്നിലേക്ക് വലിക്കുക."
   },
   "mr": {
     "welcomeSwap": "दोन्ही ठळक तुकड्यांची अदलाबदल करा",
@@ -361,7 +469,11 @@ const dictionary={
     "scene.5": "रेफ",
     "scene.10": "कंदील",
     "scene.6": "कक्ष",
-    "solved": "सोडवले!"
+    "solved": "सोडवले!",
+    "turnHelp": "उजवीकडे 90° फिरवण्यासाठी तुकड्यावर टॅप करा.",
+    "nearHelp": "एक बाजू सामायिक असलेल्या दोन तुकड्यांची अदलाबदल करा.",
+    "swapToSolve": "चित्र पूर्ण करण्याकरीता टाईल्स बदलवा",
+    "instructions": "दोन तुकड्यांवर क्रमाने टॅप करा किंवा एक दुसऱ्यावर ओढा."
   },
   "ms": {
     "welcomeSwap": "Tukar tempat dua kepingan yang diserlahkan",
@@ -374,7 +486,11 @@ const dictionary={
     "scene.5": "Terumbu karang",
     "scene.10": "Lampu-lampu",
     "scene.6": "Orbit",
-    "solved": "Selesai!"
+    "solved": "Selesai!",
+    "turnHelp": "Ketik kepingan untuk memutarnya 90° mengikut arah jam.",
+    "nearHelp": "Tukar dua kepingan yang berkongsi sisi.",
+    "swapToSolve": "Tukar jubin untuk selesaikan lukisan",
+    "instructions": "Ketik dua kepingan berturut-turut atau seret satu ke atas yang lain."
   },
   "nb": {
     "welcomeSwap": "Bytt plass på de to markerte brikkene",
@@ -387,7 +503,11 @@ const dictionary={
     "scene.5": "Revet",
     "scene.10": "Lanterne",
     "scene.6": "Omløpsbane",
-    "solved": "Løst!"
+    "solved": "Løst!",
+    "turnHelp": "Trykk på en brikke for å dreie den 90° med klokken.",
+    "nearHelp": "Bytt plass på to brikker som deler en kant.",
+    "swapToSolve": "Bytt fliser for å fullføre maleriet",
+    "instructions": "Trykk på to brikker etter hverandre eller dra den ene oppå den andre."
   },
   "nl": {
     "welcomeSwap": "Verwissel de twee gemarkeerde stukjes",
@@ -400,7 +520,11 @@ const dictionary={
     "scene.5": "Rif",
     "scene.10": "Lantaarns",
     "scene.6": "Baan",
-    "solved": "Opgelost!"
+    "solved": "Opgelost!",
+    "turnHelp": "Tik op een stukje om het 90° rechtsom te draaien.",
+    "nearHelp": "Verwissel twee stukjes met een gedeelde rand.",
+    "swapToSolve": "Swap tegels om het schilderij te voltooien",
+    "instructions": "Tik na elkaar op twee stukjes of sleep het ene op het andere."
   },
   "or": {
     "welcomeSwap": "ଚିହ୍ନିତ ଦୁଇଟି ଖଣ୍ଡ ଅଦଳବଦଳ କରନ୍ତୁ",
@@ -413,7 +537,11 @@ const dictionary={
     "scene.5": "ରିଫ",
     "scene.10": "ଲେଣ୍ଟେନ୍ସ",
     "scene.6": "କକ୍ଷପଥ",
-    "solved": "ସମାଧାନ ହୋଇଛି!"
+    "solved": "ସମାଧାନ ହୋଇଛି!",
+    "turnHelp": "ଡାହାଣକୁ 90° ଘୂରାଇବା ପାଇଁ ଖଣ୍ଡଟିକୁ ଛୁଅନ୍ତୁ।",
+    "nearHelp": "ଗୋଟିଏ ଧାରରେ ଲାଗିଥିବା ଦୁଇଟି ଖଣ୍ଡ ବଦଳାନ୍ତୁ।",
+    "swapToSolve": "ଚିତ୍ରକୁ ସମ୍ପୂର୍ଣ୍ଣ କରିବା ପାଇଁ ତାଲିକାଗୁଡିକୁ ବଦଳାନ୍ତୁ",
+    "instructions": "ଦୁଇଟି ଖଣ୍ଡକୁ କ୍ରମରେ ଛୁଅନ୍ତୁ କିମ୍ବା ଗୋଟିକୁ ଅନ୍ୟଟି ଉପରକୁ ଟାଣନ୍ତୁ।"
   },
   "pa": {
     "welcomeSwap": "ਦੋਵੇਂ ਨਿਸ਼ਾਨਬੱਧ ਟੁਕੜੇ ਆਪਸ ਵਿੱਚ ਬਦਲੋ",
@@ -426,7 +554,11 @@ const dictionary={
     "scene.5": "ਰੀਫ",
     "scene.10": "ਲੈਂਟਰਨ",
     "scene.6": "ਓਰਬੀਟ",
-    "solved": "ਹੱਲ਼ ਕੀਤਾ!"
+    "solved": "ਹੱਲ਼ ਕੀਤਾ!",
+    "turnHelp": "ਸੱਜੇ ਪਾਸੇ 90° ਘੁਮਾਉਣ ਲਈ ਟੁਕੜੇ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "nearHelp": "ਸਾਂਝੇ ਕਿਨਾਰੇ ਵਾਲੇ ਦੋ ਟੁਕੜੇ ਬਦਲੋ।",
+    "swapToSolve": "ਪੇਂਟਿੰਗ ਮੁਕੰਮਲ ਕਰਨ ਲਈ ਟਾਈਲਾਂ ਬਦਲੋ",
+    "instructions": "ਦੋ ਟੁਕੜਿਆਂ ’ਤੇ ਵਾਰੀ-ਵਾਰੀ ਟੈਪ ਕਰੋ ਜਾਂ ਇੱਕ ਨੂੰ ਦੂਜੇ ਉੱਤੇ ਖਿੱਚੋ।"
   },
   "pl": {
     "welcomeSwap": "Zamień miejscami dwa wyróżnione elementy",
@@ -439,7 +571,11 @@ const dictionary={
     "scene.5": "Rafy",
     "scene.10": "Latarnie",
     "scene.6": "Orbita",
-    "solved": "Rozwiązane!"
+    "solved": "Rozwiązane!",
+    "turnHelp": "Dotknij elementu, aby obrócić go o 90° w prawo.",
+    "nearHelp": "Zamień miejscami dwa elementy o wspólnej krawędzi.",
+    "swapToSolve": "Zamień płytki, aby ukończyć obraz",
+    "instructions": "Dotknij kolejno dwóch elementów lub przeciągnij jeden na drugi."
   },
   "pt-BR": {
     "welcomeSwap": "Troque as duas peças destacadas",
@@ -452,7 +588,11 @@ const dictionary={
     "scene.5": "Recife",
     "scene.10": "Lanternas",
     "scene.6": "Órbita",
-    "solved": "Concluído!"
+    "solved": "Concluído!",
+    "turnHelp": "Toque em uma peça para girá-la 90° à direita.",
+    "nearHelp": "Troque duas peças com um lado em comum.",
+    "swapToSolve": "Troque as peças para completar a pintura",
+    "instructions": "Toque em duas peças em sequência ou arraste uma sobre a outra."
   },
   "pt-PT": {
     "welcomeSwap": "Troque as duas peças destacadas",
@@ -465,7 +605,11 @@ const dictionary={
     "scene.5": "Recife",
     "scene.10": "Lanternas",
     "scene.6": "Órbita",
-    "solved": "Concluído!"
+    "solved": "Concluído!",
+    "turnHelp": "Toque numa peça para girá-la 90° à direita.",
+    "nearHelp": "Troque duas peças com um lado em comum.",
+    "swapToSolve": "Troque as peças para completar a pintura",
+    "instructions": "Toque em duas peças em sequência ou arraste uma sobre a outra."
   },
   "ro": {
     "welcomeSwap": "Schimbă între ele cele două piese marcate",
@@ -478,7 +622,11 @@ const dictionary={
     "scene.5": "Recif",
     "scene.10": "Lanterne",
     "scene.6": "Orbita",
-    "solved": "Rezolvat!"
+    "solved": "Rezolvat!",
+    "turnHelp": "Atinge o piesă pentru a o roti cu 90° spre dreapta.",
+    "nearHelp": "Schimbă între ele două piese cu o latură comună.",
+    "swapToSolve": "Swap gresie pentru a finaliza pictura",
+    "instructions": "Atinge două piese pe rând sau trage una peste cealaltă."
   },
   "ru": {
     "welcomeSwap": "Поменяйте местами две выделенные плитки",
@@ -491,7 +639,11 @@ const dictionary={
     "scene.5": "Риф",
     "scene.10": "Фонарики",
     "scene.6": "Орбита",
-    "solved": "Собрано!"
+    "solved": "Собрано!",
+    "turnHelp": "Коснитесь плитки, чтобы повернуть её на 90° вправо.",
+    "nearHelp": "Меняйте местами плитки с общей стороной.",
+    "swapToSolve": "Меняйте плитки местами, чтобы собрать картину",
+    "instructions": "Коснитесь двух плиток по очереди\\nили перетащите одну на другую."
   },
   "sk": {
     "welcomeSwap": "Vymeňte dva zvýraznené dieliky",
@@ -504,7 +656,11 @@ const dictionary={
     "scene.5": "Útes",
     "scene.10": "Lucerny",
     "scene.6": "Obežná dráha",
-    "solved": "Vyriešené!"
+    "solved": "Vyriešené!",
+    "turnHelp": "Ťuknutím otočíte dielik o 90° doprava.",
+    "nearHelp": "Vymeňte dva dieliky so spoločnou hranou.",
+    "swapToSolve": "Swap dlaždice na dokončenie obrazu",
+    "instructions": "Ťuknite postupne na dva dieliky alebo potiahnite jeden na druhý."
   },
   "sl": {
     "welcomeSwap": "Zamenjaj označena koščka",
@@ -517,7 +673,11 @@ const dictionary={
     "scene.5": "Greben",
     "scene.10": "Luči",
     "scene.6": "Tirov",
-    "solved": "Rešeno!"
+    "solved": "Rešeno!",
+    "turnHelp": "Z dotikom obrneš košček za 90° v desno.",
+    "nearHelp": "Zamenjaj dva koščka s skupnim robom.",
+    "swapToSolve": "Swap ploščice za dokončanje slike",
+    "instructions": "Zaporedoma se dotakni dveh koščkov ali povleci enega na drugega."
   },
   "sv": {
     "welcomeSwap": "Byt plats på de två markerade bitarna",
@@ -530,7 +690,11 @@ const dictionary={
     "scene.5": "Rev",
     "scene.10": "Lyktor",
     "scene.6": "Omloppsbana",
-    "solved": "Löst!"
+    "solved": "Löst!",
+    "turnHelp": "Tryck på en bit för att vrida den 90° medurs.",
+    "nearHelp": "Byt plats på två bitar med en gemensam kant.",
+    "swapToSolve": "Byt brickor för att slutföra målningen",
+    "instructions": "Tryck på två bitar i tur och ordning eller dra den ena över den andra."
   },
   "ta": {
     "welcomeSwap": "குறித்த இரு துண்டுகளையும் இடம் மாற்றுங்கள்",
@@ -543,7 +707,11 @@ const dictionary={
     "scene.5": "கடல்சார் பவளப்பாறை",
     "scene.10": "விளக்குகள்",
     "scene.6": "வட்டப்பாதைகள்",
-    "solved": "தீர்ந்தது!"
+    "solved": "தீர்ந்தது!",
+    "turnHelp": "வலப்புறம் 90° திருப்பத் துண்டைத் தொடுங்கள்.",
+    "nearHelp": "ஒரு பக்கம் இணைந்த இரு துண்டுகளை மாற்றுங்கள்.",
+    "swapToSolve": "வரைதலை முடிக்க அடுக்கை மாற்று",
+    "instructions": "இரு துண்டுகளை அடுத்தடுத்துத் தொடுங்கள் அல்லது ஒன்றை மற்றொன்றின் மேல் இழுங்கள்."
   },
   "te": {
     "welcomeSwap": "గుర్తించిన రెండు ముక్కల స్థానాలు మార్చండి",
@@ -556,7 +724,11 @@ const dictionary={
     "scene.5": "రిఫ్",
     "scene.10": "లైట్లు",
     "scene.6": "కక్ష్య",
-    "solved": "పరిష్కరించబడింది!"
+    "solved": "పరిష్కరించబడింది!",
+    "turnHelp": "కుడివైపు 90° తిప్పడానికి ముక్కను తాకండి.",
+    "nearHelp": "ఒక అంచున కలిసే రెండు ముక్కలను మార్చండి.",
+    "swapToSolve": "చిత్రాన్ని పూర్తిచేయుటకు టైల్సును మార్చుము",
+    "instructions": "రెండు ముక్కలను వరుసగా తాకండి లేదా ఒకదాన్ని మరొకదానిపైకి లాగండి."
   },
   "th": {
     "welcomeSwap": "สลับชิ้นส่วนที่เน้นไว้ทั้งสองชิ้น",
@@ -569,7 +741,11 @@ const dictionary={
     "scene.5": "แนวปะการัง",
     "scene.10": "โคมไฟ",
     "scene.6": "วงโคจร",
-    "solved": "แก้ไขแล้ว!"
+    "solved": "แก้ไขแล้ว!",
+    "turnHelp": "แตะชิ้นส่วนเพื่อหมุนตามเข็มนาฬิกา 90°",
+    "nearHelp": "สลับสองชิ้นที่มีด้านติดกัน",
+    "swapToSolve": "สลับแผ่นเพื่อทำให้ภาพเสร็จสมบูรณ์",
+    "instructions": "แตะสองชิ้นทีละชิ้นหรือลากชิ้นหนึ่งทับอีกชิ้น"
   },
   "tr": {
     "welcomeSwap": "Vurgulanan iki parçanın yerini değiştir",
@@ -582,7 +758,11 @@ const dictionary={
     "scene.5": "Resif",
     "scene.10": "Fenerler",
     "scene.6": "Yörünge",
-    "solved": "Tamamlandı!"
+    "solved": "Tamamlandı!",
+    "turnHelp": "Parçayı 90° sağa döndürmek için dokun.",
+    "nearHelp": "Ortak kenarı olan iki parçayı değiştir.",
+    "swapToSolve": "Resmi tamamlamak için parçaların yerini değiştir",
+    "instructions": "Sırayla iki parçaya dokun veya birini diğerinin üzerine sürükle."
   },
   "uk": {
     "welcomeSwap": "Поміняйте місцями дві виділені плитки",
@@ -595,7 +775,11 @@ const dictionary={
     "scene.5": "Риф",
     "scene.10": "Ліхтарі",
     "scene.6": "Орбіта",
-    "solved": "Розв'язано!"
+    "solved": "Розв'язано!",
+    "turnHelp": "Торкніться плитки, щоб повернути її на 90° за годинниковою стрілкою.",
+    "nearHelp": "Поміняйте місцями дві плитки зі спільною стороною.",
+    "swapToSolve": "Переміщайте плитки, щоб завершити малювання",
+    "instructions": "Торкніться двох плиток по черзі або перетягніть одну на іншу."
   },
   "ur": {
     "welcomeSwap": "دونوں نمایاں ٹکڑوں کی جگہ بدلیں",
@@ -608,7 +792,11 @@ const dictionary={
     "scene.5": "ريف",
     "scene.10": "لانٹرن",
     "scene.6": "مدار",
-    "solved": "حل!"
+    "solved": "حل!",
+    "turnHelp": "ٹکڑے کو گھڑی کی سمت 90° گھمانے کے لیے ٹیپ کریں۔",
+    "nearHelp": "مشترکہ کنارے والے دو ٹکڑے بدلیں۔",
+    "swapToSolve": "پينٹنگ مکمل کر نے کے ليے ٽائلز تبديل کريں",
+    "instructions": "دو ٹکڑوں پر باری باری ٹیپ کریں یا ایک کو دوسرے پر گھسیٹیں۔"
   },
   "vi": {
     "welcomeSwap": "Đổi chỗ hai mảnh được đánh dấu",
@@ -621,7 +809,11 @@ const dictionary={
     "scene.5": "Rạn san hô",
     "scene.10": "Đèn lồng",
     "scene.6": "Quỹ đạo",
-    "solved": "Đã giải quyết!"
+    "solved": "Đã giải quyết!",
+    "turnHelp": "Chạm vào một mảnh để xoay 90° theo chiều kim đồng hồ.",
+    "nearHelp": "Đổi chỗ hai mảnh có chung cạnh.",
+    "swapToSolve": "Thay đổi các mảnh để hoàn thành bức tranh",
+    "instructions": "Chạm lần lượt vào hai mảnh hoặc kéo mảnh này lên mảnh kia."
   },
   "zh-Hans": {
     "welcomeSwap": "交换两块高亮的拼图",
@@ -634,7 +826,11 @@ const dictionary={
     "scene.5": "珊瑚礁",
     "scene.10": "灯笼",
     "scene.6": "轨道",
-    "solved": "拼好了！"
+    "solved": "拼好了！",
+    "turnHelp": "轻点拼块，顺时针旋转 90°。",
+    "nearHelp": "交换共用一条边的两块拼块。",
+    "swapToSolve": "交换拼块，完成画作",
+    "instructions": "依次轻点两块拼块，或将一块拖到另一块上。"
   },
   "zh-Hant": {
     "welcomeSwap": "交換兩塊高亮的拼圖",
@@ -647,6 +843,10 @@ const dictionary={
     "scene.5": "珊瑚礁",
     "scene.10": "燈籠",
     "scene.6": "軌道",
-    "solved": "拼好了！"
+    "solved": "拼好了！",
+    "turnHelp": "輕點拼塊，順時針旋轉 90°。",
+    "nearHelp": "交換共用一條邊的兩塊拼塊。",
+    "swapToSolve": "交換拼塊，完成畫作",
+    "instructions": "依次輕點兩塊拼塊，或將一塊拖到另一塊上。"
   }
 };

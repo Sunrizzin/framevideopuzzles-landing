@@ -14,7 +14,12 @@ function show(i){
   video.src=downloads[1].href
   video.play().catch(()=>{})
  }
- mode.textContent=film?'View still':'Watch film'
+ mode.textContent=Frame.t(film?'View still':'Watch film')
+ const take=viewer.querySelector('#take'),bundle=viewer.querySelector('#bundle')
+ const asset=downloads[film?1:0]
+ take.href=asset.href
+ take.textContent=asset.textContent+' '+asset.getAttribute('aria-label').split(', ').at(-1)
+ bundle.href=downloads[0].href.replace('/art/','/worlds/').replace(/\.jpg$/,'.zip')
  viewer.querySelector('p').textContent=(current+1)+' / 12 · '+f.querySelector('h3').textContent
 }
 worlds.forEach((f,i)=>f.querySelector('button').onclick=()=>{film=false;viewer.showModal();show(i)})
@@ -34,7 +39,30 @@ viewer.ontouchend=e=>{
 }
 document.querySelectorAll('.copy').forEach(button=>button.onclick=async()=>{
  const p=button.previousElementSibling
- try{await navigator.clipboard.writeText(p.textContent);button.textContent='Copied'}
- catch{const range=document.createRange();range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Text selected. Use Copy.'}
- setTimeout(()=>button.textContent='Copy text',2800)
+ try{await navigator.clipboard.writeText(p.textContent);button.textContent=Frame.t('Copied')}
+ catch{const range=document.createRange();range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent=Frame.t('Text selected. Use Copy.')}
+ setTimeout(()=>button.textContent=Frame.t('Copy text'),2800)
 })
+
+const hover=document.createElement('video')
+hover.muted=true;hover.playsInline=true;hover.loop=true;hover.className='previewFilm'
+function endHover(){
+ hover.pause();hover.remove();hover.removeAttribute('src');hover.load()
+}
+worlds.forEach(f=>{
+ const button=f.querySelector('button')
+ button.onpointerenter=e=>{
+  if(e.pointerType!=='mouse'||!Frame.motion()||Frame.slow||viewer.open)return
+  hover.src=f.querySelectorAll('a')[1].href
+  button.append(hover);hover.play().catch(()=>hover.remove())
+ }
+ button.onpointerleave=endHover
+ button.addEventListener('click',endHover)
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endHover()})
+window.addEventListener('frame-motion',endHover)
+window.addEventListener('scroll',()=>{
+ if(!hover.isConnected)return
+ const r=hover.getBoundingClientRect()
+ if(r.bottom<0||r.top>innerHeight)endHover()
+},{passive:true})

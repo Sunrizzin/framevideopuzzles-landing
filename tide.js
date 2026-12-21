@@ -4,49 +4,64 @@ const scenes=[
  ['Lantern Lane','Light the','lane.','lantern-lane',[1,7],'The street is glowing. Can you spot the red scarf?','lane'],
  ['Orbit','Back in','orbit.','a-walk-in-orbit',[4,5],'The rings line up. Follow the little satellite.','orbit']
 ]
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-const language=document.querySelector('#language')
-const locale=new URLSearchParams(location.search).get('lang')
-const lang=Object.hasOwn(dictionary,locale)?locale:'en'
-for(const code of Object.keys(dictionary)){
- const name=new Intl.DisplayNames([code],{type:'language'}).of(code)
- language.add(new Option(name,code,false,code===lang))
-}
-language.onchange=()=>location.assign('?lang='+language.value+'#scenes')
-const words=dictionary[lang]
-for(const element of [guide,$('#next'),$('.stop'),$('.exit'),$('#motion'),$('#reset')]){
- element.lang=lang
- element.dir=['ar','he','ur'].includes(lang)?'rtl':'ltr'
-}
-$('#reset').setAttribute('aria-label',words.playAgain)
-$('#next').textContent=words.next+' →'
-$('.exit').textContent=words.backToPuzzle
-let index,order,pick=-1,solved=false,preview=false,playing=!reduce,visible=false,frame,source
-const movie=document.createElement('video');movie.muted=true;movie.loop=true;movie.playsInline=true;movie.hidden=true;document.body.append(movie)
-const tiles=Array.from({length:9},(_,i)=>{
+let reduce=!Frame.motion(),words=dictionary[Frame.lang]
+const saved=Frame.get('game',{})
+const layouts=[[[3,4]],[[1,2],[9,13]],[[2,16],[11,12],[18,23]]]
+let turns=[],size,tiles=[],index,order,pick=-1,solved=false,preview=false,playing=!reduce&&!Frame.slow,visible=false,frame,source
+function makeTiles(){
+ size=index+3
+ board.classList.toggle("turning",index===2)
+ board.style.setProperty('--size',size)
+ board.replaceChildren()
+ tiles=Array.from({length:size*size},(_,i)=>{
  const b=document.createElement('button')
- b.style.left=i%3*100/3+'%';b.style.top=Math.floor(i/3)*100/3+'%'
- b.innerHTML='<canvas width="360" height="360"></canvas>'
+ b.style.left=i%size*100/size+'%';b.style.top=Math.floor(i/size)*100/size+'%'
+ const c=document.createElement('canvas')
+ c.width=c.height=1080/size;b.append(c)
  b.onclick=()=>choose(i)
  board.append(b);return b
-})
+ })
+}
+const title=()=>{
+ const [,a,b]=scenes[index]
+ const h=$('h1')
+ if(Frame.lang==='en'||Frame.lang.startsWith('en-'))h.innerHTML=a+' <span>'+b+'</span>'
+ else h.textContent=Frame.t(a+' '+b)
+}
+function labels(){
+ words=dictionary[Frame.lang]
+ $('#reset').setAttribute('aria-label',words.playAgain)
+ $('#next').textContent=words.next+' →'
+ $('.exit').textContent=words.backToPuzzle
+ tabs.forEach((b,i)=>{b.textContent=Frame.t(scenes[i][0]);b.classList.toggle('won',won.has(i))})
+ title()
+}
+const movie=document.createElement('video');movie.muted=true;movie.loop=true;movie.playsInline=true;movie.hidden=true;document.body.append(movie)
 const tabs=scenes.map(([name],i)=>{
  const b=document.createElement('button');b.textContent=name;b.onclick=()=>{if(index!==i)load(i)}
  $('#picker').append(b);return b
 })
-const finish=$('#finish'),big=finish.querySelector('video'),won=new Set()
+const finish=$('#finish'),big=finish.querySelector('video'),won=new Set(saved.won||[])
 let timer,drag,preload,token=0
 function scenery(){
  const sky=$('#water')
- sky.innerHTML=[0,1,3].map(n=>'<img alt="" src="scenery/'+index+'-'+n+(n?'.png':'.jpg')+'">').join('')
+ const prev=[...sky.children]
+ const layer=document.createElement('div')
+ layer.innerHTML=[0,1,3].map(n=>'<img alt="" src="scenery/'+index+'-'+n+(n?'.png':'.jpg')+'">').join('')
+ sky.append(layer)
+ Promise.all([...layer.children].map(im=>im.decode().catch(()=>{}))).then(()=>{
+  if(!layer.isConnected)return
+  if(reduce){layer.style.opacity=1;prev.forEach(el=>el.remove());return}
+  layer.style.opacity=1;layer.animate([{opacity:0},{opacity:1}],{duration:500}).onfinish=()=>prev.forEach(el=>el.remove())
+ })
 }
-if(!reduce)window.addEventListener('scroll',()=>{
- if(scrollY<=innerHeight+100)$('#water').style.setProperty('--shift',Math.min(scrollY,900)+'px')
+window.addEventListener('scroll',()=>{
+ if(!reduce&&scrollY<=innerHeight+100)$('#water').style.setProperty('--shift',Math.min(scrollY,900)+'px')
 },{passive:true})
 function celebrate(){
  const r=board.getBoundingClientRect()
- finish.querySelector('p').textContent=won.size===3?'Continue through 100 worlds on iPhone and iPad.':scenes[index][5]
- $('.advance').textContent=won.size===3?'Explore Frame →':words.next+' →'
+ finish.querySelector('p').textContent=Frame.t(won.size===3?'Continue through 100 worlds on iPhone and iPad.':scenes[index][5])
+ $('.advance').textContent=won.size===3?Frame.t('Explore Frame')+' →':words.next+' →'
  big.poster=source.src
  big.src=movie.currentSrc||movie.src
  const time=movie.currentTime
@@ -59,7 +74,7 @@ function celebrate(){
 function advance(){
  const i=[1,2,3].map(n=>(index+n)%3).find(n=>!won.has(n))
  load(i??(index+1)%3)
- tiles[scenes[index][4][0]].focus({preventScroll:true})
+ tiles[layouts[index][0][0]].focus({preventScroll:true})
 }
 $('.exit').onclick=()=>finish.close()
 $('.advance').onclick=()=>{
@@ -72,19 +87,24 @@ $('.stop').onclick=()=>{playing=!playing;sync()}
 dialog.addEventListener('close',sync)
 $('#watch').addEventListener('click',sync)
 function warm(){
- if(navigator.connection?.saveData||!visible||document.hidden||reduce)return
- const incoming='press/loops/'+scenes[(index+1)%3][3]+'.mp4'
+ if(Frame.slow||!playing||!visible||document.hidden||reduce)return
+ const incoming='press/covers/'+((index+1)%3+2)+'.webp?v=2'
  if(preload?.getAttribute('src')===incoming)return
- preload=document.createElement('video');preload.preload='auto';preload.muted=true;preload.src=incoming
+ preload=new Image();preload.src=incoming
 }
 movie.oncanplay=()=>{clearTimeout(timer);timer=setTimeout(warm,1800)}
 function paint(){
  const src=movie.readyState>=2?movie:source
- const w=(src.videoWidth||src.naturalWidth)/3
+ const w=(src.videoWidth||src.naturalWidth)/size
  if(!w)return
  tiles.forEach((b,i)=>{
  const n=preview?i:order[i]
- b.firstChild.getContext('2d').drawImage(src,n%3*w,Math.floor(n/3)*w,w,w,0,0,360,360)
+ const c=b.firstChild,g=c.getContext('2d')
+ g.save()
+ g.translate(c.width/2,c.height/2)
+ g.rotate((preview?0:turns[i])*Math.PI/2)
+ g.drawImage(src,n%size*w,Math.floor(n/size)*w,w,w,-c.width/2,-c.height/2,c.width,c.height)
+ g.restore()
  })
 }
 function loop(){
@@ -114,38 +134,65 @@ function render(){
  $('#peek').setAttribute('aria-pressed',preview)
  $('#peek').hidden=solved;$('#next').hidden=!solved
  tiles.forEach((b,i)=>{
- const wrong=i!==order[i]
+ const wrong=i!==order[i]||turns[i]!==0
  b.className=preview?'':(wrong?'mark ':'')+(i===pick?'chosen':'')
  b.disabled=solved||preview
  b.setAttribute('aria-pressed',pick===i)
- b.setAttribute('aria-label','Tile '+(i+1)+(wrong?', misplaced':''))
+ b.setAttribute('aria-label',(i+1)+(wrong?' • '+(index===2?words.turnHelp:words.swapToSolve):' ✓'))
  })
- guide.lang=solved?'en':lang
- guide.dir=solved?'ltr':$('#next').dir
- guide.textContent=solved?scenes[index][5]:preview?words.backToPuzzle:pick!==-1?words.welcomeOther:words.welcomeSwap
+ const count=order.filter((n,i)=>n!==i||turns[i]).length
+ guide.textContent=solved?Frame.t(scenes[index][5]):preview?words.backToPuzzle:index===2?words.turnHelp:index===1?words.nearHelp:pick!==-1&&count===2?words.welcomeOther:count===2?words.welcomeSwap:words.swapToSolve
+ $('#progress').textContent=won.size+' / 3'
  paint()
 }
-function choose(i){
- const keyboard=tiles[i].matches(':focus-visible')
+function persist(){
+ saved[index]={order,turns}
+ saved.current=index;saved.won=[...won]
+ Frame.save('game',saved)
+}
+function choose(i,origin){
  if(solved||preview)return
- if(pick===i||pick===-1){pick=pick===i?-1:i;render();return}
- const j=pick;pick=-1
- ;[order[i],order[j]]=[order[j],order[i]]
- solved=order.every((n,k)=>k===n)
- render()
- if(!reduce)for(const [a,b] of [[i,j],[j,i]]){
- tiles[a].animate([{transform:'translate('+(b%3-a%3)*100+'%,'+(Math.floor(b/3)-Math.floor(a/3))*100+'%) scale(.97)',zIndex:3},{transform:'none',zIndex:3}],{duration:420,easing:'cubic-bezier(.2,.72,.26,1)'})
+ board.classList.remove('hint')
+ const keyboard=tiles[i].matches(':focus-visible')
+ if(index===2){
+  turns[i]=(turns[i]+1)%4
+  if(!reduce)tiles[i].animate([{rotate:'-90deg'},{rotate:'0deg'}],{duration:300,easing:'ease-out'})
+ }else{
+  if(pick===i||pick===-1){pick=pick===i?-1:i;render();return}
+  const j=pick;pick=-1
+  const dx=j%size-i%size,dy=Math.floor(j/size)-Math.floor(i/size)
+  if(index===1&&Math.abs(dx)+Math.abs(dy)!==1){
+   pick=i;render();return
+  }
+  ;[order[i],order[j]]=[order[j],order[i]]
+  if(!reduce)for(const [a,sign] of [[i,1],[j,-1]]){
+   const unit=board.offsetWidth/size
+   const x=sign*dx*unit+(a===i&&origin?origin.x:0),y=sign*dy*unit+(a===i&&origin?origin.y:0)
+   tiles[a].animate([{transform:'translate('+x+'px,'+y+'px) scale(.97)',zIndex:3},{transform:'none',zIndex:3}],{duration:390,easing:'cubic-bezier(.22,.75,.23,1.08)'})
+  }
  }
- if(solved){won.add(index);const turn=token;setTimeout(()=>{if(turn===token&&solved&&!dialog.open&&!document.hidden)celebrate()},reduce?0:450)}
+ solved=order.every((n,k)=>k===n&&!turns[k])
+ if(solved){
+  won.add(index);labels()
+  const turn=token
+  setTimeout(()=>{if(turn===token&&solved&&!dialog.open&&!document.hidden)celebrate()},reduce?0:640)
+ }
+ persist();render()
  if(solved&&keyboard)$('#next').focus({preventScroll:true})
 }
-function reset(){
+function reset(restore=false){
  token++;if(drag)Object.assign(drag.b.style,{translate:'',zIndex:'',pointerEvents:''});drag=null
  tiles.forEach(t=>t.getAnimations().forEach(a=>a.cancel()))
  order=tiles.map((_,i)=>i)
- const [a,b]=scenes[index][4]
- ;[order[a],order[b]]=[b,a]
- solved=preview=false;pick=-1;render()
+ turns=order.map(()=>0)
+ if(restore===true&&saved[index]?.order?.length===tiles.length){
+  order=saved[index].order;turns=saved[index].turns
+ }else if(index===2){
+  turns[7]=3;turns[12]=2;turns[18]=3
+ }else for(const [a,b] of layouts[index])[order[a],order[b]]=[b,a]
+ solved=order.every((n,k)=>n===k&&!turns[k])
+ preview=false;pick=-1;board.classList.toggle('hint',!solved&&!reduce)
+ persist();render()
 }
 function load(i){
  clearTimeout(timer)
@@ -160,13 +207,13 @@ function load(i){
   current.animate([{opacity:1},{opacity:0}],{duration:480}).onfinish=()=>current.remove()
  }
 
- index=i;scenery();const [,one,two,file,,,cls]=scenes[i]
+ index=i;makeTiles();scenery();const [,one,two,file,,,cls]=scenes[i]
  document.body.className=cls
- $('h1').innerHTML=one+' <span>'+two+'</span>'
+ labels()
  tabs.forEach((t,j)=>t.setAttribute('aria-current',i===j))
  source=new Image();source.onload=paint;source.src='press/covers/'+(i+2)+'.webp?v=2'
- movie.pause();movie.preload=visible?'auto':'none';movie.src='press/loops/'+file+'.mp4';movie.load()
- reset();sync()
+ movie.pause();movie.preload=visible&&playing?'auto':'none';movie.src='press/loops/'+file+'.mp4';movie.load()
+ reset(true);sync()
  if(!reduce)board.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
 }
 $('#motion').onclick=()=>{playing=!playing;sync()}
@@ -177,7 +224,7 @@ document.addEventListener('visibilitychange',sync)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(board)
 board.addEventListener('pointerdown',e=>{
  const button=e.target.closest('button')
- if(button&&!button.disabled&&e.isPrimary&&e.button===0){
+ if(index!==2&&button&&!button.disabled&&e.isPrimary&&e.button===0){
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,b:button}
  button.setPointerCapture(e.pointerId)
  }
@@ -193,20 +240,25 @@ let blockClick=false
 board.addEventListener('click',e=>{if(blockClick&&e.detail){e.stopImmediatePropagation();blockClick=false}},true)
 function drop(e){
  if(!drag||drag.id!==e.pointerId)return
- const {b,moved}=drag;drag=null
+ const {b,moved,x:dragX,y:dragY}=drag;drag=null
  if(!moved)return
  const j=tiles.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))
  Object.assign(b.style,{translate:'',zIndex:'',pointerEvents:''})
  blockClick=true;setTimeout(()=>blockClick=false,50)
- if(e.type==='pointerup'&&j>=0&&tiles[j]!==b){pick=tiles.indexOf(b);choose(j)}
+ if(e.type==='pointerup'&&j>=0&&tiles[j]!==b){pick=tiles.indexOf(b);choose(j,{x:e.clientX-dragX,y:e.clientY-dragY})}
 }
 board.onpointerup=board.onpointercancel=drop
-load(0)
 
-const coast=$('.coast'),beacon=coast.querySelector('video')
-function coastControl(){
- coast.setAttribute('aria-label',beacon.paused?'Play lighthouse scene':'Pause lighthouse scene')
- coast.querySelector('path').setAttribute('d',beacon.paused?'M7 4L20 12 7 20Z':'M9 5V19M15 5V19')
-}
-coast.onclick=()=>beacon.paused?beacon.play().catch(coastControl):beacon.pause()
-beacon.onplay=beacon.onpause=coastControl
+board.addEventListener('keydown',e=>{
+ const i=tiles.indexOf(e.target)
+ if(i<0)return
+ if(e.key==='Escape'){pick=-1;render();return}
+ const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-size,ArrowDown:size}[e.key]
+ if(!delta)return
+ e.preventDefault()
+ if(Math.abs(delta)===1&&Math.floor((i+delta)/size)!==Math.floor(i/size))return
+ tiles[i+delta]?.focus()
+})
+window.addEventListener('frame-lang',()=>{labels();render();sync()})
+window.addEventListener('frame-motion',()=>{reduce=!Frame.motion();playing=!reduce;sync()})
+load(scenes[saved.current]?saved.current:0)
