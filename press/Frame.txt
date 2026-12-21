@@ -11,4 +11,47 @@ Story · https://framevideopuzzles.app/story/
 Contact · support@framevideopuzzles.app
 Art credit · Frame: Video Puzzles
 
-Screenshots show the game. Illustrations and art archive studies are editorial materials. They may differ from the final gameplay. The video loops contain no audio.
+Use screenshots for coverage of gameplay and controls. The 12 stills and silent movies show the animated paintings without the interface. Each movie follows one complete cycle at 30 fps. The titles below are editorial captions.
+
+The press kit includes screenshots, logos, stills, poster crops, transparent traveler portraits and layered illustrations. Each SVG contains four embedded raster layers from the game renderer. Open it in a layer-aware editor to separate the atmosphere, landscape, traveler and foreground.
+
+The Twelve Worlds collection pairs each original still with its movie. Match files by name.
+https://framevideopuzzles.app/press/Twelve-Worlds.zip
+
+TWELVE WORLDS
+
+01 · First Light (40s)
+Follow the red sail past the waterfall. Watch the beam sweep across the water.
+
+02 · The Last Train (16s)
+A traveler boards a train above the rooftops. Watch the next arrival to see who steps off.
+
+03 · A Whale Below (40s)
+A tiny diver shares a stretch of blue water with a whale. Look for the trail of bubbles.
+
+04 · Lantern Lane (56s)
+A string of lanterns spans the street. Follow the red scarf between the flowerpots.
+
+05 · A Walk in Orbit (40s)
+A satellite circles a ringed planet. Look closely at the figure on its rim.
+
+06 · Snowfall (56s)
+Snow settles around a single cabin. A traveler leaves a trail across the white hillside.
+
+07 · A Curious Fox (56s)
+A fox towers over the traveler. Watch its tail as the two share a snowy clearing.
+
+08 · Above the Pines (8s)
+Ride the cable car across the valley. Look for the red scarf in the middle window.
+
+09 · The Clock Tower (56s)
+A balloon drifts above a winter town. A tiny figure follows the path below.
+
+10 · One More Crossing (8s)
+Two figures cross the canal in a rowing boat. Follow the oar as it dips into the water.
+
+11 · After Sunset (64s)
+The traveler passes a tent beneath a crescent moon. Sparks rise from the campfire.
+
+12 · Drifting Lights (40s)
+A diver swims among glowing jellyfish. Watch the fish pass overhead.
