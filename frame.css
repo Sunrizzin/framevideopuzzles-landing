@@ -118,3 +118,5 @@ footer{gap:16px}
   .copy>p:not(.eyebrow){font-size:15px;margin:14px auto 18px}
 }
 #board button{touch-action:pinch-zoom}
+footer .social{order:0;display:flex;flex-basis:100%;justify-content:center;gap:clamp(16px,5vw,36px);flex-wrap:wrap}
+footer .social a{color:var(--gold);font-size:16px}
