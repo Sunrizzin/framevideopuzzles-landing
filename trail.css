@@ -213,3 +213,16 @@ header .brand{min-height:44px}
 #stage #picker button{max-width:calc((100% - 36px) / 3);min-width:min(24%,72px)}
 #stage #picker span{padding-top:2px}
 @media(max-height:700px) and (orientation:portrait){#stage #picker{margin-top:12px}#stage .tools{margin-top:10px}#stage #guide{margin-bottom:10px}#stage #board{max-width:43svh}}
+#sounds[aria-pressed=false] .ring,#sounds[aria-pressed=true] .mute{display:none}
+#sounds[aria-pressed=true]{color:#ffdf9a}
+#undo:disabled{opacity:.42;cursor:default}
+#board button.neighbor:after,#board button.target:after{content:'';position:absolute;inset:2%;border:2px solid #fff9;border-radius:6%}
+#board button.neighbor.mark:after{border-color:#ffdc8d}
+#board button.target:after{border:3px solid white;box-shadow:inset 0 0 0 4px #ffcf78,inset 0 0 28px #ffce75bd}
+#board button.lift canvas{transform:translateY(-5px) scale(1.015);box-shadow:0 3px #ecdbba,0 5px #ad916e}
+#board button.lift:after{display:none}
+#board button:before{content:'';position:absolute;inset:4%;border-radius:7%;opacity:0;pointer-events:none}
+#board button.lift:before{opacity:1;box-shadow:0 14px 26px 8px #03081699}
+#stage .tools{gap:clamp(6px,1vw,14px)}
+#stage .tools button{width:clamp(44px,5vw,50px);min-width:44px;height:clamp(44px,5vw,50px)}
+#stage .tools #next{width:auto;max-width:100%;padding:6px 16px;height:auto}

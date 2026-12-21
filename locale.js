@@ -14,7 +14,10 @@ const dictionary={
     "turnHelp": "اضغط على قطعة لتدويرها 90° مع عقارب الساعة.",
     "nearHelp": "بدّل قطعتين تشتركان في ضلع.",
     "swapToSolve": "تبادل البلاط لإكمال اللوحة",
-    "instructions": "اضغط على قطعتين بالتتابع أو اسحب إحداهما فوق الأخرى."
+    "instructions": "اضغط على قطعتين بالتتابع أو اسحب إحداهما فوق الأخرى.",
+    "undo": "تراجع",
+    "reshuffle": "خلط مرة أخرى",
+    "tileSound": "أصوات البلاط"
   },
   "bn": {
     "welcomeSwap": "চিহ্নিত টুকরো দুটি অদলবদল করুন",
@@ -31,7 +34,10 @@ const dictionary={
     "turnHelp": "ঘড়ির কাঁটার দিকে 90° ঘোরাতে টুকরোটিতে ট্যাপ করুন।",
     "nearHelp": "পাশ দিয়ে যুক্ত দুটি টুকরো অদলবদল করুন।",
     "swapToSolve": "আঁকা শেষ করতে টাইলস আদান-প্রদান করুন",
-    "instructions": "পরপর দুটি টুকরোতে ট্যাপ করুন বা একটি অন্যটির ওপর টানুন।"
+    "instructions": "পরপর দুটি টুকরোতে ট্যাপ করুন বা একটি অন্যটির ওপর টানুন।",
+    "undo": "চাল ফেরান",
+    "reshuffle": "আবার অবিচ্ছিন্ন করো",
+    "tileSound": "টাইল শব্দ"
   },
   "ca": {
     "welcomeSwap": "Intercanvia les dues peces ressaltades",
@@ -48,7 +54,10 @@ const dictionary={
     "turnHelp": "Toca una peça per girar-la 90° a la dreta.",
     "nearHelp": "Intercanvia dues peces que comparteixin un costat.",
     "swapToSolve": "Intercanvieu les fitxes per completar el dibuix",
-    "instructions": "Toca dues peces seguides o arrossega’n una sobre l’altra."
+    "instructions": "Toca dues peces seguides o arrossega’n una sobre l’altra.",
+    "undo": "Desfés",
+    "reshuffle": "Torna a barallar",
+    "tileSound": "Sons de fitxes"
   },
   "cs": {
     "welcomeSwap": "Prohoďte dva zvýrazněné dílky",
@@ -65,7 +74,10 @@ const dictionary={
     "turnHelp": "Klepnutím otočíte dílek o 90° doprava.",
     "nearHelp": "Prohoďte dva dílky se společnou hranou.",
     "swapToSolve": "Swap dlaždice k dokončení obrazu",
-    "instructions": "Klepněte postupně na dva dílky nebo přetáhněte jeden na druhý."
+    "instructions": "Klepněte postupně na dva dílky nebo přetáhněte jeden na druhý.",
+    "undo": "Vrátit tah",
+    "reshuffle": "Znovu zamíchat",
+    "tileSound": "Zvuky dlaždic"
   },
   "da": {
     "welcomeSwap": "Byt de to markerede brikker",
@@ -82,7 +94,10 @@ const dictionary={
     "turnHelp": "Tryk på en brik for at dreje den 90° med uret.",
     "nearHelp": "Byt to brikker med en fælles kant.",
     "swapToSolve": "Swap fliser til at fuldføre maleriet",
-    "instructions": "Tryk på to brikker efter hinanden, eller træk den ene hen på den anden."
+    "instructions": "Tryk på to brikker efter hinanden, eller træk den ene hen på den anden.",
+    "undo": "Fortryd træk",
+    "reshuffle": "Bland igen",
+    "tileSound": "Tile lyde"
   },
   "de": {
     "welcomeSwap": "Tausche die beiden markierten Teile",
@@ -99,7 +114,10 @@ const dictionary={
     "turnHelp": "Tippe auf ein Teil, um es um 90° nach rechts zu drehen.",
     "nearHelp": "Tausche zwei Teile mit gemeinsamer Kante.",
     "swapToSolve": "Tausche Teile, um das Bild zu vervollständigen",
-    "instructions": "Tippe nacheinander auf zwei Teile oder ziehe eins auf das andere."
+    "instructions": "Tippe nacheinander auf zwei Teile oder ziehe eins auf das andere.",
+    "undo": "Zug rückgängig machen",
+    "reshuffle": "Neu mischen",
+    "tileSound": "Kachelklänge"
   },
   "el": {
     "welcomeSwap": "Αντάλλαξε τα δύο επισημασμένα κομμάτια",
@@ -116,7 +134,10 @@ const dictionary={
     "turnHelp": "Πάτησε ένα κομμάτι για να γυρίσει 90° δεξιόστροφα.",
     "nearHelp": "Αντάλλαξε δύο κομμάτια με κοινή πλευρά.",
     "swapToSolve": "Ανταλλάξτε πλακάκια για να ολοκληρώσετε τη ζωγραφική",
-    "instructions": "Πάτησε δύο κομμάτια διαδοχικά ή σύρε το ένα πάνω στο άλλο."
+    "instructions": "Πάτησε δύο κομμάτια διαδοχικά ή σύρε το ένα πάνω στο άλλο.",
+    "undo": "Αναίρεση",
+    "reshuffle": "Τυχαία σειρά ξανά",
+    "tileSound": "Ήχοι πλακιδίων"
   },
   "en-AU": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -133,7 +154,10 @@ const dictionary={
     "turnHelp": "Tap a tile to turn it 90° clockwise.",
     "nearHelp": "Swap two tiles that share an edge.",
     "swapToSolve": "Swap tiles to complete the painting",
-    "instructions": "Tap two tiles one by one or drag one onto another."
+    "instructions": "Tap two tiles one by one or drag one onto another.",
+    "undo": "Undo move",
+    "reshuffle": "Shuffle again",
+    "tileSound": "Tile sounds"
   },
   "en-CA": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -150,7 +174,10 @@ const dictionary={
     "turnHelp": "Tap a tile to turn it 90° clockwise.",
     "nearHelp": "Swap two tiles that share an edge.",
     "swapToSolve": "Swap tiles to complete the painting",
-    "instructions": "Tap two tiles one by one or drag one onto another."
+    "instructions": "Tap two tiles one by one or drag one onto another.",
+    "undo": "Undo move",
+    "reshuffle": "Shuffle again",
+    "tileSound": "Tile sounds"
   },
   "en-GB": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -167,7 +194,10 @@ const dictionary={
     "turnHelp": "Tap a tile to turn it 90° clockwise.",
     "nearHelp": "Swap two tiles that share an edge.",
     "swapToSolve": "Swap tiles to complete the painting",
-    "instructions": "Tap two tiles one by one or drag one onto another."
+    "instructions": "Tap two tiles one by one or drag one onto another.",
+    "undo": "Undo move",
+    "reshuffle": "Shuffle again",
+    "tileSound": "Tile sounds"
   },
   "en": {
     "welcomeSwap": "Swap the two highlighted tiles",
@@ -184,7 +214,10 @@ const dictionary={
     "turnHelp": "Tap a tile to turn it 90° clockwise.",
     "nearHelp": "Swap two tiles that share an edge.",
     "swapToSolve": "Swap tiles to complete the painting",
-    "instructions": "Tap two tiles one by one or drag one onto another."
+    "instructions": "Tap two tiles one by one or drag one onto another.",
+    "undo": "Undo move",
+    "reshuffle": "Shuffle again",
+    "tileSound": "Tile sounds"
   },
   "es-MX": {
     "welcomeSwap": "Intercambia las dos piezas resaltadas",
@@ -201,7 +234,10 @@ const dictionary={
     "turnHelp": "Toca una pieza para girarla 90° a la derecha.",
     "nearHelp": "Intercambia dos piezas que compartan un lado.",
     "swapToSolve": "Intercambia piezas para completar el cuadro",
-    "instructions": "Toca dos piezas seguidas o arrastra una sobre otra."
+    "instructions": "Toca dos piezas seguidas o arrastra una sobre otra.",
+    "undo": "Deshacer movimiento",
+    "reshuffle": "Volver a mezclar",
+    "tileSound": "Sonidos de fichas"
   },
   "es": {
     "welcomeSwap": "Intercambia las dos piezas resaltadas",
@@ -218,7 +254,10 @@ const dictionary={
     "turnHelp": "Toca una pieza para girarla 90° a la derecha.",
     "nearHelp": "Intercambia dos piezas que compartan un lado.",
     "swapToSolve": "Intercambia piezas para completar el cuadro",
-    "instructions": "Toca dos piezas seguidas o arrastra una sobre otra."
+    "instructions": "Toca dos piezas seguidas o arrastra una sobre otra.",
+    "undo": "Deshacer movimiento",
+    "reshuffle": "Volver a mezclar",
+    "tileSound": "Sonidos de fichas"
   },
   "fi": {
     "welcomeSwap": "Vaihda korostettujen palojen paikat",
@@ -235,7 +274,10 @@ const dictionary={
     "turnHelp": "Napauta palaa, niin se kääntyy 90° myötäpäivään.",
     "nearHelp": "Vaihda kahden yhteisen reunan jakavan palan paikat.",
     "swapToSolve": "Swap laatat täydentää maalauksen",
-    "instructions": "Napauta kahta palaa peräkkäin tai vedä pala toisen päälle."
+    "instructions": "Napauta kahta palaa peräkkäin tai vedä pala toisen päälle.",
+    "undo": "Kumoa siirto",
+    "reshuffle": "Sekoittaa uudelleen",
+    "tileSound": "Laattaäänet"
   },
   "fr-CA": {
     "welcomeSwap": "Échangez les deux pièces en surbrillance",
@@ -252,7 +294,10 @@ const dictionary={
     "turnHelp": "Touchez une pièce pour la tourner de 90° vers la droite.",
     "nearHelp": "Échangez deux pièces qui ont un côté commun.",
     "swapToSolve": "Échangez les pièces pour reconstituer le tableau",
-    "instructions": "Touchez deux pièces à la suite ou faites glisser l’une sur l’autre."
+    "instructions": "Touchez deux pièces à la suite ou faites glisser l’une sur l’autre.",
+    "undo": "Annuler le coup",
+    "reshuffle": "Mélanger à nouveau",
+    "tileSound": "Sons des pièces"
   },
   "fr": {
     "welcomeSwap": "Échangez les deux pièces en surbrillance",
@@ -269,7 +314,10 @@ const dictionary={
     "turnHelp": "Touchez une pièce pour la tourner de 90° vers la droite.",
     "nearHelp": "Échangez deux pièces qui ont un côté commun.",
     "swapToSolve": "Échangez les pièces pour reconstituer le tableau",
-    "instructions": "Touchez deux pièces à la suite ou faites glisser l’une sur l’autre."
+    "instructions": "Touchez deux pièces à la suite ou faites glisser l’une sur l’autre.",
+    "undo": "Annuler le coup",
+    "reshuffle": "Mélanger à nouveau",
+    "tileSound": "Sons des pièces"
   },
   "gu": {
     "welcomeSwap": "બે ચિહ્નિત ટુકડા અદલાબદલી કરો",
@@ -286,7 +334,10 @@ const dictionary={
     "turnHelp": "ઘડિયાળની દિશામાં 90° ફેરવવા ટુકડા પર ટૅપ કરો.",
     "nearHelp": "એક ધારથી જોડાયેલા બે ટુકડા બદલો.",
     "swapToSolve": "ચિત્રકામ પૂરુ કરવા માટે તકતીઓ બદલો",
-    "instructions": "બે ટુકડા પર વારાફરતી ટૅપ કરો અથવા એકને બીજા પર ખેંચો."
+    "instructions": "બે ટુકડા પર વારાફરતી ટૅપ કરો અથવા એકને બીજા પર ખેંચો.",
+    "undo": "ચાલ પાછી લો",
+    "reshuffle": "ફરીથી શૂફલો કરો",
+    "tileSound": "તકતી ધ્વનિઓ"
   },
   "he": {
     "welcomeSwap": "החליפו בין שני החלקים המודגשים",
@@ -303,7 +354,10 @@ const dictionary={
     "turnHelp": "הקישו על חלק כדי לסובב אותו 90° עם כיוון השעון.",
     "nearHelp": "החליפו בין שני חלקים עם צלע משותפת.",
     "swapToSolve": "החלף אריחים כדי להשלים את הציור",
-    "instructions": "הקישו על שני חלקים בזה אחר זה או גררו אחד על השני."
+    "instructions": "הקישו על שני חלקים בזה אחר זה או גררו אחד על השני.",
+    "undo": "ביטול מהלך",
+    "reshuffle": "שוב ערבוב",
+    "tileSound": "צלילים של אריחים"
   },
   "hi": {
     "welcomeSwap": "दोनों चिह्नित टुकड़ों की जगह बदलें",
@@ -320,7 +374,10 @@ const dictionary={
     "turnHelp": "टुकड़े को घड़ी की दिशा में 90° घुमाने के लिए टैप करें।",
     "nearHelp": "एक किनारे से जुड़े दो टुकड़ों की जगह बदलें।",
     "swapToSolve": "चित्रण पूरा करने के लिये टाइल बदलें",
-    "instructions": "दो टुकड़ों पर बारी-बारी से टैप करें या एक को दूसरे पर खींचें।"
+    "instructions": "दो टुकड़ों पर बारी-बारी से टैप करें या एक को दूसरे पर खींचें।",
+    "undo": "चाल वापस लें",
+    "reshuffle": "फिर से शफल करें",
+    "tileSound": "टाइल ध्वनि"
   },
   "hr": {
     "welcomeSwap": "Zamijeni dvije označene pločice",
@@ -337,7 +394,10 @@ const dictionary={
     "turnHelp": "Dodirni pločicu za okret za 90° udesno.",
     "nearHelp": "Zamijeni dvije pločice koje dijele stranicu.",
     "swapToSolve": "Zamjena pločice za dovršetak slike",
-    "instructions": "Dodirni dvije pločice zaredom ili povuci jednu na drugu."
+    "instructions": "Dodirni dvije pločice zaredom ili povuci jednu na drugu.",
+    "undo": "Poništi potez",
+    "reshuffle": "Ponovno miješaj",
+    "tileSound": "Zvukovi pločica"
   },
   "hu": {
     "welcomeSwap": "Cseréld fel a két kiemelt darabot",
@@ -354,7 +414,10 @@ const dictionary={
     "turnHelp": "Koppints egy darabra, hogy 90°-kal jobbra forduljon.",
     "nearHelp": "Cserélj fel két közös élű darabot.",
     "swapToSolve": "Cserélje ki a csempe, hogy töltse ki a festmény",
-    "instructions": "Koppints két darabra egymás után, vagy húzd az egyiket a másikra."
+    "instructions": "Koppints két darabra egymás után, vagy húzd az egyiket a másikra.",
+    "undo": "Visszavonás",
+    "reshuffle": "Keverés újra",
+    "tileSound": "Csempe hangok"
   },
   "id": {
     "welcomeSwap": "Tukar posisi kedua keping yang disorot",
@@ -371,7 +434,10 @@ const dictionary={
     "turnHelp": "Ketuk keping untuk memutarnya 90° searah jarum jam.",
     "nearHelp": "Tukar dua keping yang berbagi sisi.",
     "swapToSolve": "Tukar ubin untuk menyelesaikan lukisan",
-    "instructions": "Ketuk dua keping bergantian atau seret satu ke atas yang lain."
+    "instructions": "Ketuk dua keping bergantian atau seret satu ke atas yang lain.",
+    "undo": "Urungkan langkah",
+    "reshuffle": "Shuffle lagi",
+    "tileSound": "Bunyi ubin"
   },
   "it": {
     "welcomeSwap": "Scambia le due tessere evidenziate",
@@ -388,7 +454,10 @@ const dictionary={
     "turnHelp": "Tocca una tessera per ruotarla di 90° a destra.",
     "nearHelp": "Scambia due tessere con un lato in comune.",
     "swapToSolve": "Scambia le tessere per ricomporre il quadro",
-    "instructions": "Tocca due tessere in sequenza o trascina una sull’altra."
+    "instructions": "Tocca due tessere in sequenza o trascina una sull’altra.",
+    "undo": "Annulla mossa",
+    "reshuffle": "Mescola di nuovo",
+    "tileSound": "Suoni delle tessere"
   },
   "ja": {
     "welcomeSwap": "光っている2枚を入れ替えましょう",
@@ -405,7 +474,10 @@ const dictionary={
     "turnHelp": "ピースをタップすると右に90度回転します。",
     "nearHelp": "辺を共有するピースを入れ替えます。",
     "swapToSolve": "ピースを入れ替えて絵を完成させましょう",
-    "instructions": "2つのピースを順にタップするか、一方をもう一方にドラッグします。"
+    "instructions": "2つのピースを順にタップするか、一方をもう一方にドラッグします。",
+    "undo": "一手戻す",
+    "reshuffle": "もう一度混ぜる",
+    "tileSound": "ピースの音"
   },
   "kn": {
     "welcomeSwap": "ಗುರುತಿಸಿದ ಎರಡು ತುಣುಕುಗಳ ಸ್ಥಾನ ಬದಲಿಸಿ",
@@ -422,7 +494,10 @@ const dictionary={
     "turnHelp": "ಬಲಕ್ಕೆ 90° ತಿರುಗಿಸಲು ತುಣುಕನ್ನು ಟ್ಯಾಪ್ ಮಾಡಿ.",
     "nearHelp": "ಒಂದು ಅಂಚು ಹಂಚಿಕೊಳ್ಳುವ ಎರಡು ತುಣುಕುಗಳನ್ನು ಬದಲಿಸಿ.",
     "swapToSolve": "ಚಿತ್ರವನ್ನು ಪೂರ್ಣಗೊಳಿಸಲು ಟೈಲ್ ಗಳನ್ನು ಬದಲಾಯಿಸು",
-    "instructions": "ಎರಡು ತುಣುಕುಗಳನ್ನು ಒಂದೊಂದಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಒಂದನ್ನು ಇನ್ನೊಂದರ ಮೇಲೆ ಎಳೆಯಿರಿ."
+    "instructions": "ಎರಡು ತುಣುಕುಗಳನ್ನು ಒಂದೊಂದಾಗಿ ಟ್ಯಾಪ್ ಮಾಡಿ ಅಥವಾ ಒಂದನ್ನು ಇನ್ನೊಂದರ ಮೇಲೆ ಎಳೆಯಿರಿ.",
+    "undo": "ನಡೆ ರದ್ದುಮಾಡಿ",
+    "reshuffle": "ಮತ್ತೆ ಶೂಟ್ ಮಾಡು",
+    "tileSound": "ಟೈಲ್ ಧ್ವನಿ"
   },
   "ko": {
     "welcomeSwap": "강조된 두 조각을 서로 바꾸세요",
@@ -439,7 +514,10 @@ const dictionary={
     "turnHelp": "조각을 탭하면 오른쪽으로 90도 돌아가요.",
     "nearHelp": "한 변이 맞닿은 두 조각을 바꾸세요.",
     "swapToSolve": "조각을 바꿔 그림을 완성하세요",
-    "instructions": "두 조각을 차례로 탭하거나 한 조각을 다른 조각 위로 드래그하세요."
+    "instructions": "두 조각을 차례로 탭하거나 한 조각을 다른 조각 위로 드래그하세요.",
+    "undo": "이동 취소",
+    "reshuffle": "다시 섞기",
+    "tileSound": "조각 소리"
   },
   "ml": {
     "welcomeSwap": "അടയാളപ്പെടുത്തിയ രണ്ടു കഷണങ്ങൾ പരസ്പരം മാറ്റുക",
@@ -456,7 +534,10 @@ const dictionary={
     "turnHelp": "വലത്തേക്ക് 90° തിരിക്കാൻ കഷണത്തിൽ തൊടുക.",
     "nearHelp": "ഒരു വശം പങ്കിടുന്ന രണ്ടു കഷണങ്ങൾ പരസ്പരം മാറ്റുക.",
     "swapToSolve": "ചിത്രം പൂര്‍ത്തീകരിക്കുവാന്‍ ടൈലുകള്‍ മാറുക",
-    "instructions": "രണ്ട് കഷണങ്ങളിൽ തുടർച്ചയായി തൊടുക അല്ലെങ്കിൽ ഒന്ന് മറ്റൊന്നിലേക്ക് വലിക്കുക."
+    "instructions": "രണ്ട് കഷണങ്ങളിൽ തുടർച്ചയായി തൊടുക അല്ലെങ്കിൽ ഒന്ന് മറ്റൊന്നിലേക്ക് വലിക്കുക.",
+    "undo": "നീക്കം റദ്ദാക്കുക",
+    "reshuffle": "വീണ്ടും ഷൂള്‍ ചെയ്യുക",
+    "tileSound": "ടൈല്‍ ശബ്ദങ്ങള്‍"
   },
   "mr": {
     "welcomeSwap": "दोन्ही ठळक तुकड्यांची अदलाबदल करा",
@@ -473,7 +554,10 @@ const dictionary={
     "turnHelp": "उजवीकडे 90° फिरवण्यासाठी तुकड्यावर टॅप करा.",
     "nearHelp": "एक बाजू सामायिक असलेल्या दोन तुकड्यांची अदलाबदल करा.",
     "swapToSolve": "चित्र पूर्ण करण्याकरीता टाईल्स बदलवा",
-    "instructions": "दोन तुकड्यांवर क्रमाने टॅप करा किंवा एक दुसऱ्यावर ओढा."
+    "instructions": "दोन तुकड्यांवर क्रमाने टॅप करा किंवा एक दुसऱ्यावर ओढा.",
+    "undo": "चाल मागे घ्या",
+    "reshuffle": "पुन्हा शॅडो करा",
+    "tileSound": "टाईल आवाज"
   },
   "ms": {
     "welcomeSwap": "Tukar tempat dua kepingan yang diserlahkan",
@@ -490,7 +574,10 @@ const dictionary={
     "turnHelp": "Ketik kepingan untuk memutarnya 90° mengikut arah jam.",
     "nearHelp": "Tukar dua kepingan yang berkongsi sisi.",
     "swapToSolve": "Tukar jubin untuk selesaikan lukisan",
-    "instructions": "Ketik dua kepingan berturut-turut atau seret satu ke atas yang lain."
+    "instructions": "Ketik dua kepingan berturut-turut atau seret satu ke atas yang lain.",
+    "undo": "Buat asal",
+    "reshuffle": "Shuffle lagi",
+    "tileSound": "Bunyi jubin"
   },
   "nb": {
     "welcomeSwap": "Bytt plass på de to markerte brikkene",
@@ -507,7 +594,10 @@ const dictionary={
     "turnHelp": "Trykk på en brikke for å dreie den 90° med klokken.",
     "nearHelp": "Bytt plass på to brikker som deler en kant.",
     "swapToSolve": "Bytt fliser for å fullføre maleriet",
-    "instructions": "Trykk på to brikker etter hverandre eller dra den ene oppå den andre."
+    "instructions": "Trykk på to brikker etter hverandre eller dra den ene oppå den andre.",
+    "undo": "Angre trekk",
+    "reshuffle": "Stokk igjen",
+    "tileSound": "Lyder for fliser"
   },
   "nl": {
     "welcomeSwap": "Verwissel de twee gemarkeerde stukjes",
@@ -524,7 +614,10 @@ const dictionary={
     "turnHelp": "Tik op een stukje om het 90° rechtsom te draaien.",
     "nearHelp": "Verwissel twee stukjes met een gedeelde rand.",
     "swapToSolve": "Swap tegels om het schilderij te voltooien",
-    "instructions": "Tik na elkaar op twee stukjes of sleep het ene op het andere."
+    "instructions": "Tik na elkaar op twee stukjes of sleep het ene op het andere.",
+    "undo": "Zet terugnemen",
+    "reshuffle": "Shuffle opnieuw",
+    "tileSound": "Tegel geluiden"
   },
   "or": {
     "welcomeSwap": "ଚିହ୍ନିତ ଦୁଇଟି ଖଣ୍ଡ ଅଦଳବଦଳ କରନ୍ତୁ",
@@ -541,7 +634,10 @@ const dictionary={
     "turnHelp": "ଡାହାଣକୁ 90° ଘୂରାଇବା ପାଇଁ ଖଣ୍ଡଟିକୁ ଛୁଅନ୍ତୁ।",
     "nearHelp": "ଗୋଟିଏ ଧାରରେ ଲାଗିଥିବା ଦୁଇଟି ଖଣ୍ଡ ବଦଳାନ୍ତୁ।",
     "swapToSolve": "ଚିତ୍ରକୁ ସମ୍ପୂର୍ଣ୍ଣ କରିବା ପାଇଁ ତାଲିକାଗୁଡିକୁ ବଦଳାନ୍ତୁ",
-    "instructions": "ଦୁଇଟି ଖଣ୍ଡକୁ କ୍ରମରେ ଛୁଅନ୍ତୁ କିମ୍ବା ଗୋଟିକୁ ଅନ୍ୟଟି ଉପରକୁ ଟାଣନ୍ତୁ।"
+    "instructions": "ଦୁଇଟି ଖଣ୍ଡକୁ କ୍ରମରେ ଛୁଅନ୍ତୁ କିମ୍ବା ଗୋଟିକୁ ଅନ୍ୟଟି ଉପରକୁ ଟାଣନ୍ତୁ।",
+    "undo": "ଚାଲ ଫେରାନ୍ତୁ",
+    "reshuffle": "ପୁଣିଥରେ ଅଲଗା କରନ୍ତୁ",
+    "tileSound": "ଟାଇଲ ଧ୍ୱନି"
   },
   "pa": {
     "welcomeSwap": "ਦੋਵੇਂ ਨਿਸ਼ਾਨਬੱਧ ਟੁਕੜੇ ਆਪਸ ਵਿੱਚ ਬਦਲੋ",
@@ -558,7 +654,10 @@ const dictionary={
     "turnHelp": "ਸੱਜੇ ਪਾਸੇ 90° ਘੁਮਾਉਣ ਲਈ ਟੁਕੜੇ ’ਤੇ ਟੈਪ ਕਰੋ।",
     "nearHelp": "ਸਾਂਝੇ ਕਿਨਾਰੇ ਵਾਲੇ ਦੋ ਟੁਕੜੇ ਬਦਲੋ।",
     "swapToSolve": "ਪੇਂਟਿੰਗ ਮੁਕੰਮਲ ਕਰਨ ਲਈ ਟਾਈਲਾਂ ਬਦਲੋ",
-    "instructions": "ਦੋ ਟੁਕੜਿਆਂ ’ਤੇ ਵਾਰੀ-ਵਾਰੀ ਟੈਪ ਕਰੋ ਜਾਂ ਇੱਕ ਨੂੰ ਦੂਜੇ ਉੱਤੇ ਖਿੱਚੋ।"
+    "instructions": "ਦੋ ਟੁਕੜਿਆਂ ’ਤੇ ਵਾਰੀ-ਵਾਰੀ ਟੈਪ ਕਰੋ ਜਾਂ ਇੱਕ ਨੂੰ ਦੂਜੇ ਉੱਤੇ ਖਿੱਚੋ।",
+    "undo": "ਚਾਲ ਵਾਪਸ ਲਓ",
+    "reshuffle": "ਮੁੜ ਸ਼ਾਫਲ",
+    "tileSound": "ਟਾਈਲ ਸਾਊਂਡ"
   },
   "pl": {
     "welcomeSwap": "Zamień miejscami dwa wyróżnione elementy",
@@ -575,7 +674,10 @@ const dictionary={
     "turnHelp": "Dotknij elementu, aby obrócić go o 90° w prawo.",
     "nearHelp": "Zamień miejscami dwa elementy o wspólnej krawędzi.",
     "swapToSolve": "Zamień płytki, aby ukończyć obraz",
-    "instructions": "Dotknij kolejno dwóch elementów lub przeciągnij jeden na drugi."
+    "instructions": "Dotknij kolejno dwóch elementów lub przeciągnij jeden na drugi.",
+    "undo": "Cofnij ruch",
+    "reshuffle": "Wymieszaj ponownie",
+    "tileSound": "Dźwięki elementów"
   },
   "pt-BR": {
     "welcomeSwap": "Troque as duas peças destacadas",
@@ -592,7 +694,10 @@ const dictionary={
     "turnHelp": "Toque em uma peça para girá-la 90° à direita.",
     "nearHelp": "Troque duas peças com um lado em comum.",
     "swapToSolve": "Troque as peças para completar a pintura",
-    "instructions": "Toque em duas peças em sequência ou arraste uma sobre a outra."
+    "instructions": "Toque em duas peças em sequência ou arraste uma sobre a outra.",
+    "undo": "Desfazer jogada",
+    "reshuffle": "Embaralhar de novo",
+    "tileSound": "Sons das peças"
   },
   "pt-PT": {
     "welcomeSwap": "Troque as duas peças destacadas",
@@ -609,7 +714,10 @@ const dictionary={
     "turnHelp": "Toque numa peça para girá-la 90° à direita.",
     "nearHelp": "Troque duas peças com um lado em comum.",
     "swapToSolve": "Troque as peças para completar a pintura",
-    "instructions": "Toque em duas peças em sequência ou arraste uma sobre a outra."
+    "instructions": "Toque em duas peças em sequência ou arraste uma sobre a outra.",
+    "undo": "Desfazer jogada",
+    "reshuffle": "Baralhar de novo",
+    "tileSound": "Sons das peças"
   },
   "ro": {
     "welcomeSwap": "Schimbă între ele cele două piese marcate",
@@ -626,7 +734,10 @@ const dictionary={
     "turnHelp": "Atinge o piesă pentru a o roti cu 90° spre dreapta.",
     "nearHelp": "Schimbă între ele două piese cu o latură comună.",
     "swapToSolve": "Swap gresie pentru a finaliza pictura",
-    "instructions": "Atinge două piese pe rând sau trage una peste cealaltă."
+    "instructions": "Atinge două piese pe rând sau trage una peste cealaltă.",
+    "undo": "Anulează mutarea",
+    "reshuffle": "Amestecă din nou",
+    "tileSound": "Sunete de gresie"
   },
   "ru": {
     "welcomeSwap": "Поменяйте местами две выделенные плитки",
@@ -643,7 +754,10 @@ const dictionary={
     "turnHelp": "Коснитесь плитки, чтобы повернуть её на 90° вправо.",
     "nearHelp": "Меняйте местами плитки с общей стороной.",
     "swapToSolve": "Меняйте плитки местами, чтобы собрать картину",
-    "instructions": "Коснитесь двух плиток по очереди\\nили перетащите одну на другую."
+    "instructions": "Коснитесь двух плиток по очереди\\nили перетащите одну на другую.",
+    "undo": "Отменить ход",
+    "reshuffle": "Перемешать заново",
+    "tileSound": "Звуки плиток"
   },
   "sk": {
     "welcomeSwap": "Vymeňte dva zvýraznené dieliky",
@@ -660,7 +774,10 @@ const dictionary={
     "turnHelp": "Ťuknutím otočíte dielik o 90° doprava.",
     "nearHelp": "Vymeňte dva dieliky so spoločnou hranou.",
     "swapToSolve": "Swap dlaždice na dokončenie obrazu",
-    "instructions": "Ťuknite postupne na dva dieliky alebo potiahnite jeden na druhý."
+    "instructions": "Ťuknite postupne na dva dieliky alebo potiahnite jeden na druhý.",
+    "undo": "Vrátiť ťah",
+    "reshuffle": "Znova zamiešať",
+    "tileSound": "Zvuky dlaždíc"
   },
   "sl": {
     "welcomeSwap": "Zamenjaj označena koščka",
@@ -677,7 +794,10 @@ const dictionary={
     "turnHelp": "Z dotikom obrneš košček za 90° v desno.",
     "nearHelp": "Zamenjaj dva koščka s skupnim robom.",
     "swapToSolve": "Swap ploščice za dokončanje slike",
-    "instructions": "Zaporedoma se dotakni dveh koščkov ali povleci enega na drugega."
+    "instructions": "Zaporedoma se dotakni dveh koščkov ali povleci enega na drugega.",
+    "undo": "Razveljavi potezo",
+    "reshuffle": "Ponovno naključno",
+    "tileSound": "Zvoki ploščic"
   },
   "sv": {
     "welcomeSwap": "Byt plats på de två markerade bitarna",
@@ -694,7 +814,10 @@ const dictionary={
     "turnHelp": "Tryck på en bit för att vrida den 90° medurs.",
     "nearHelp": "Byt plats på två bitar med en gemensam kant.",
     "swapToSolve": "Byt brickor för att slutföra målningen",
-    "instructions": "Tryck på två bitar i tur och ordning eller dra den ena över den andra."
+    "instructions": "Tryck på två bitar i tur och ordning eller dra den ena över den andra.",
+    "undo": "Ångra drag",
+    "reshuffle": "Blanda igen",
+    "tileSound": "Kakelljud"
   },
   "ta": {
     "welcomeSwap": "குறித்த இரு துண்டுகளையும் இடம் மாற்றுங்கள்",
@@ -711,7 +834,10 @@ const dictionary={
     "turnHelp": "வலப்புறம் 90° திருப்பத் துண்டைத் தொடுங்கள்.",
     "nearHelp": "ஒரு பக்கம் இணைந்த இரு துண்டுகளை மாற்றுங்கள்.",
     "swapToSolve": "வரைதலை முடிக்க அடுக்கை மாற்று",
-    "instructions": "இரு துண்டுகளை அடுத்தடுத்துத் தொடுங்கள் அல்லது ஒன்றை மற்றொன்றின் மேல் இழுங்கள்."
+    "instructions": "இரு துண்டுகளை அடுத்தடுத்துத் தொடுங்கள் அல்லது ஒன்றை மற்றொன்றின் மேல் இழுங்கள்.",
+    "undo": "நகர்வை ரத்து செய்",
+    "reshuffle": "மீண்டும் கலக்கு",
+    "tileSound": "தளபாட ஒலிகள்"
   },
   "te": {
     "welcomeSwap": "గుర్తించిన రెండు ముక్కల స్థానాలు మార్చండి",
@@ -728,7 +854,10 @@ const dictionary={
     "turnHelp": "కుడివైపు 90° తిప్పడానికి ముక్కను తాకండి.",
     "nearHelp": "ఒక అంచున కలిసే రెండు ముక్కలను మార్చండి.",
     "swapToSolve": "చిత్రాన్ని పూర్తిచేయుటకు టైల్సును మార్చుము",
-    "instructions": "రెండు ముక్కలను వరుసగా తాకండి లేదా ఒకదాన్ని మరొకదానిపైకి లాగండి."
+    "instructions": "రెండు ముక్కలను వరుసగా తాకండి లేదా ఒకదాన్ని మరొకదానిపైకి లాగండి.",
+    "undo": "ఎత్తును రద్దు చేయి",
+    "reshuffle": "మళ్ళీ షూఫ్ చేయుము",
+    "tileSound": "ఈ టైల్ శబ్దాలు"
   },
   "th": {
     "welcomeSwap": "สลับชิ้นส่วนที่เน้นไว้ทั้งสองชิ้น",
@@ -745,7 +874,10 @@ const dictionary={
     "turnHelp": "แตะชิ้นส่วนเพื่อหมุนตามเข็มนาฬิกา 90°",
     "nearHelp": "สลับสองชิ้นที่มีด้านติดกัน",
     "swapToSolve": "สลับแผ่นเพื่อทำให้ภาพเสร็จสมบูรณ์",
-    "instructions": "แตะสองชิ้นทีละชิ้นหรือลากชิ้นหนึ่งทับอีกชิ้น"
+    "instructions": "แตะสองชิ้นทีละชิ้นหรือลากชิ้นหนึ่งทับอีกชิ้น",
+    "undo": "เลิกทำ",
+    "reshuffle": "หมุนอีกครั้ง",
+    "tileSound": "เสียงของแผ่นปูน"
   },
   "tr": {
     "welcomeSwap": "Vurgulanan iki parçanın yerini değiştir",
@@ -762,7 +894,10 @@ const dictionary={
     "turnHelp": "Parçayı 90° sağa döndürmek için dokun.",
     "nearHelp": "Ortak kenarı olan iki parçayı değiştir.",
     "swapToSolve": "Resmi tamamlamak için parçaların yerini değiştir",
-    "instructions": "Sırayla iki parçaya dokun veya birini diğerinin üzerine sürükle."
+    "instructions": "Sırayla iki parçaya dokun veya birini diğerinin üzerine sürükle.",
+    "undo": "Hamleyi geri al",
+    "reshuffle": "Yeniden karıştır",
+    "tileSound": "Parça sesleri"
   },
   "uk": {
     "welcomeSwap": "Поміняйте місцями дві виділені плитки",
@@ -779,7 +914,10 @@ const dictionary={
     "turnHelp": "Торкніться плитки, щоб повернути її на 90° за годинниковою стрілкою.",
     "nearHelp": "Поміняйте місцями дві плитки зі спільною стороною.",
     "swapToSolve": "Переміщайте плитки, щоб завершити малювання",
-    "instructions": "Торкніться двох плиток по черзі або перетягніть одну на іншу."
+    "instructions": "Торкніться двох плиток по черзі або перетягніть одну на іншу.",
+    "undo": "Скасувати хід",
+    "reshuffle": "Знову перетасовувати",
+    "tileSound": "Звуки плиток"
   },
   "ur": {
     "welcomeSwap": "دونوں نمایاں ٹکڑوں کی جگہ بدلیں",
@@ -796,7 +934,10 @@ const dictionary={
     "turnHelp": "ٹکڑے کو گھڑی کی سمت 90° گھمانے کے لیے ٹیپ کریں۔",
     "nearHelp": "مشترکہ کنارے والے دو ٹکڑے بدلیں۔",
     "swapToSolve": "پينٹنگ مکمل کر نے کے ليے ٽائلز تبديل کريں",
-    "instructions": "دو ٹکڑوں پر باری باری ٹیپ کریں یا ایک کو دوسرے پر گھسیٹیں۔"
+    "instructions": "دو ٹکڑوں پر باری باری ٹیپ کریں یا ایک کو دوسرے پر گھسیٹیں۔",
+    "undo": "چال واپس لیں",
+    "reshuffle": "دوبارہ شلف",
+    "tileSound": "ٽائلز آوازیں"
   },
   "vi": {
     "welcomeSwap": "Đổi chỗ hai mảnh được đánh dấu",
@@ -813,7 +954,10 @@ const dictionary={
     "turnHelp": "Chạm vào một mảnh để xoay 90° theo chiều kim đồng hồ.",
     "nearHelp": "Đổi chỗ hai mảnh có chung cạnh.",
     "swapToSolve": "Thay đổi các mảnh để hoàn thành bức tranh",
-    "instructions": "Chạm lần lượt vào hai mảnh hoặc kéo mảnh này lên mảnh kia."
+    "instructions": "Chạm lần lượt vào hai mảnh hoặc kéo mảnh này lên mảnh kia.",
+    "undo": "Hoàn tác",
+    "reshuffle": "Lặp lại",
+    "tileSound": "Âm thanh gạch"
   },
   "zh-Hans": {
     "welcomeSwap": "交换两块高亮的拼图",
@@ -830,7 +974,10 @@ const dictionary={
     "turnHelp": "轻点拼块，顺时针旋转 90°。",
     "nearHelp": "交换共用一条边的两块拼块。",
     "swapToSolve": "交换拼块，完成画作",
-    "instructions": "依次轻点两块拼块，或将一块拖到另一块上。"
+    "instructions": "依次轻点两块拼块，或将一块拖到另一块上。",
+    "undo": "撤销上一步",
+    "reshuffle": "重新打乱",
+    "tileSound": "拼块音效"
   },
   "zh-Hant": {
     "welcomeSwap": "交換兩塊高亮的拼圖",
@@ -847,6 +994,9 @@ const dictionary={
     "turnHelp": "輕點拼塊，順時針旋轉 90°。",
     "nearHelp": "交換共用一條邊的兩塊拼塊。",
     "swapToSolve": "交換拼塊，完成畫作",
-    "instructions": "依次輕點兩塊拼塊，或將一塊拖到另一塊上。"
+    "instructions": "依次輕點兩塊拼塊，或將一塊拖到另一塊上。",
+    "undo": "復原上一步",
+    "reshuffle": "重新打亂",
+    "tileSound": "拼塊音效"
   }
-};
+}

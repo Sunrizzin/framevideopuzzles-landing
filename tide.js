@@ -8,6 +8,62 @@ let reduce=!Frame.motion(),words=dictionary[Frame.lang]
 const saved=Frame.get('game',{})
 const layouts=[[[3,4]],[[1,2],[9,13]],[[2,16],[11,12],[18,23]]]
 let turns=[],size,tiles=[],index,order,pick=-1,solved=false,preview=false,playing=!reduce&&!Frame.slow,visible=false,frame,source
+let historyStack=[]
+const clips=new Map()
+function cue(id){
+ if($('#sounds').getAttribute('aria-pressed')!=='true'||document.hidden)return
+ if(!clips.has(id))clips.set(id,new Audio('media/cue-'+id+'.wav'))
+ const audio=clips.get(id)
+ audio.volume=id===6?.35:.5
+ audio.currentTime=0
+ audio.play().catch(()=>{})
+}
+function silence(){clips.forEach(a=>a.pause())}
+$('#sounds').onclick=e=>{
+ const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true'
+ b.setAttribute('aria-pressed',on)
+ if(on)cue(11);else silence()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)silence()})
+function neighbors(i,j,n=size){
+ return i>=0&&j>=0&&Math.abs(i%n-j%n)+Math.abs(Math.floor(i/n)-Math.floor(j/n))===1
+}
+function remember(){
+ historyStack.push([order.slice(),turns.slice()])
+ if(historyStack.length>100)historyStack.shift()
+}
+function undo(){
+ if(!historyStack.length||preview||solved||drag)return
+ ;[order,turns]=historyStack.pop()
+ pick=-1;cue(11);persist();render()
+}
+$('#undo').onclick=undo
+$('#stage').addEventListener('keydown',e=>{
+ if((e.metaKey||e.ctrlKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){
+  e.preventDefault();undo()
+ }
+})
+function remix(world){
+ const n=world+3,ids=Array.from({length:n*n},(_,i)=>i),angles=ids.map(()=>0)
+ const moves=[],pool=ids.slice()
+ const take=arr=>arr[Math.floor(Math.random()*arr.length)]
+ for(let k=0;k<world+2;k++){
+  const i=take(pool)
+  pool.splice(pool.indexOf(i),1)
+  if(world===2){
+   angles[i]=1+Math.floor(Math.random()*3)
+   moves.push([i,angles[i]])
+  }else{
+   const available=pool.filter(j=>world===0||neighbors(i,j,n))
+   if(!available.length)continue
+   const j=take(available)
+   pool.splice(pool.indexOf(j),1)
+   ;[ids[i],ids[j]]=[ids[j],ids[i]]
+   moves.push([i,j])
+  }
+ }
+ return {order:ids,turns:angles,moves}
+}
 function makeTiles(){
  size=index+3
  board.classList.toggle("turning",index===2)
@@ -30,7 +86,9 @@ const title=()=>{
 }
 function labels(){
  words=dictionary[Frame.lang]
- $('#reset').setAttribute('aria-label',words.playAgain)
+ for(const [id,title] of [['undo',words.undo],['sounds',words.tileSound]]){
+  const b=$('#'+id);b.title=title;b.setAttribute('aria-label',title)
+ }
  $('#next').textContent=words.next+' →'
  $('.exit').textContent=words.backToPuzzle
  tabs.forEach((b,i)=>{b.lastChild.textContent=Frame.t(scenes[i][0]);b.classList.toggle('won',won.has(i))
@@ -137,6 +195,11 @@ function sync(){
  else movie.pause()
 }
 function render(){
+ $('#undo').disabled=!historyStack.length||solved||preview
+ $('#undo').hidden=solved
+ const resetTitle=solved?words.reshuffle:words.playAgain
+ $('#reset').title=resetTitle;$('#reset').setAttribute('aria-label',resetTitle)
+ $('#reset path').setAttribute('d',solved?'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c6 0 6-12 12-12h3m-3-3 3 3-3 3':'M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10')
  board.classList.toggle('whole',solved||preview)
  $('#peek').setAttribute('aria-pressed',preview)
  const peek=$('#peek')
@@ -147,6 +210,7 @@ function render(){
  tiles.forEach((b,i)=>{
  const wrong=i!==order[i]||turns[i]!==0
  b.className=preview?'':(wrong?'mark ':'')+(i===pick?'chosen':'')
+ b.classList.toggle('neighbor',!preview&&index===1&&neighbors(i,pick))
  b.disabled=solved||preview
  b.setAttribute('aria-pressed',pick===i)
  b.setAttribute('aria-label',(i+1)+(wrong?' • '+(index===2?words.turnHelp:words.swapToSolve):' ✓'))
@@ -157,7 +221,7 @@ function render(){
  paint()
 }
 function persist(){
- saved[index]={order,turns}
+ saved[index]={order,turns,historyStack}
  saved.current=index;saved.won=[...won]
  Frame.save('game',saved)
 }
@@ -166,15 +230,20 @@ function choose(i,origin){
  board.classList.remove('hint')
  const keyboard=tiles[i].matches(':focus-visible')
  if(index===2){
+  remember()
   turns[i]=(turns[i]+1)%4
   if(!reduce)tiles[i].animate([{rotate:'-90deg'},{rotate:'0deg'}],{duration:300,easing:'ease-out'})
  }else{
-  if(pick===i||pick===-1){pick=pick===i?-1:i;render();return}
+  if(pick===i||pick===-1){pick=pick===i?-1:i;cue(11);render();return}
   const j=pick;pick=-1
   const dx=j%size-i%size,dy=Math.floor(j/size)-Math.floor(i/size)
   if(index===1&&Math.abs(dx)+Math.abs(dy)!==1){
-   pick=i;render();return
+   pick=j;render()
+   guide.textContent=words.nearHelp
+   if(!reduce)board.querySelectorAll('.neighbor').forEach(b=>b.animate([{opacity:1},{opacity:.64},{opacity:1}],{duration:280}))
+   return
   }
+  remember()
   ;[order[i],order[j]]=[order[j],order[i]]
   if(!reduce)for(const [a,sign] of [[i,1],[j,-1]]){
    const unit=board.offsetWidth/size
@@ -188,6 +257,7 @@ function choose(i,origin){
   const turn=token
   setTimeout(()=>{if(turn===token&&solved&&!dialog.open&&!document.hidden)celebrate()},reduce?0:640)
  }
+ cue(solved?6:10)
  persist();render()
  if(solved&&keyboard)$('#next').focus({preventScroll:true})
 }
@@ -196,8 +266,11 @@ function reset(restore=false){
  tiles.forEach(t=>t.getAnimations().forEach(a=>a.cancel()))
  order=tiles.map((_,i)=>i)
  turns=order.map(()=>0)
- if(restore===true&&saved[index]?.order?.length===tiles.length){
-  order=saved[index].order;turns=saved[index].turns
+ historyStack=[]
+ if(restore==='shuffle'){
+  const mix=remix(index);order=mix.order;turns=mix.turns
+ }else if(restore===true&&saved[index]?.order?.length===tiles.length){
+  historyStack=saved[index].historyStack||[];order=saved[index].order;turns=saved[index].turns
  }else if(index===2){
   turns[7]=3;turns[12]=2;turns[18]=3
  }else for(const [a,b] of layouts[index])[order[a],order[b]]=[b,a]
@@ -206,7 +279,7 @@ function reset(restore=false){
  persist();render()
 }
 function load(i){
- clearTimeout(timer)
+ silence();cancelContact();clearTimeout(timer)
  const current=board.cloneNode(true)
  current.removeAttribute('id')
  if(index!=null&&!reduce){
@@ -229,7 +302,7 @@ function load(i){
  if(!reduce)board.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
 }
 $('#motion').onclick=()=>{playing=!playing;sync()}
-$('#reset').onclick=reset
+$('#reset').onclick=()=>{silence();reset(solved?'shuffle':false)}
 $('#peek').onclick=()=>{preview=!preview;render()}
 $('#next').onclick=advance
 document.addEventListener('visibilitychange',sync)
@@ -287,20 +360,30 @@ board.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
  if(!drag.moved&&Math.hypot(dx,dy)<7)return
+ if(!drag.moved){
+  pick=tiles.indexOf(drag.b);render()
+  drag.b.classList.add('lift');cue(11)
+ }
  drag.moved=true
  Object.assign(drag.b.style,{translate:dx+'px '+dy+'px',zIndex:5,pointerEvents:'none'})
+ const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('button')
+ const j=tiles.indexOf(target)
+ board.querySelector('.target')?.classList.remove('target')
+ if(j>=0&&j!==pick&&(index===0||neighbors(j,pick)))target.classList.add('target')
 }
 let blockClick=false
 board.addEventListener('click',e=>{if(blockClick&&e.detail){e.stopImmediatePropagation();blockClick=false}},true)
 function drop(e){
  if(!drag||drag.id!==e.pointerId)return
  const {b,moved,x:dragX,y:dragY}=drag;drag=null
- b.classList.remove('held')
+ b.classList.remove('held','lift')
+ board.querySelector('.target')?.classList.remove('target')
  if(!moved)return
  const j=e.type!=='pointerup'?-1:tiles.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))
  Object.assign(b.style,{translate:'',zIndex:'',pointerEvents:''})
  blockClick=true;setTimeout(()=>blockClick=false,50)
  if(e.type==='pointerup'&&j>=0&&tiles[j]!==b){pick=tiles.indexOf(b);choose(j,{x:e.clientX-dragX,y:e.clientY-dragY})}
+ else{pick=-1;render()}
 }
 board.onpointerup=board.onpointercancel=drop
 
