@@ -202,3 +202,11 @@ function drop(e){
 }
 board.onpointerup=board.onpointercancel=drop
 load(0)
+
+const coast=$('.coast'),beacon=coast.querySelector('video')
+function coastControl(){
+ coast.setAttribute('aria-label',beacon.paused?'Play lighthouse scene':'Pause lighthouse scene')
+ coast.querySelector('path').setAttribute('d',beacon.paused?'M7 4L20 12 7 20Z':'M9 5V19M15 5V19')
+}
+coast.onclick=()=>beacon.paused?beacon.play().catch(coastControl):beacon.pause()
+beacon.onplay=beacon.onpause=coastControl
