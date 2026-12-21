@@ -89,7 +89,7 @@ function labels(){
  for(const [id,title] of [['undo',words.undo],['sounds',words.tileSound]]){
   const b=$('#'+id);b.title=title;b.setAttribute('aria-label',title)
  }
- $('#next').textContent=words.next+' →'
+ $('#next').textContent=(won.size===3?Frame.t('Explore Frame'):words.next)+' →'
  $('.exit').textContent=words.backToPuzzle
  tabs.forEach((b,i)=>{b.lastChild.textContent=Frame.t(scenes[i][0]);b.classList.toggle('won',won.has(i))
  b.setAttribute('aria-label',b.lastChild.textContent+(won.has(i)?' · '+words.solved:''))})
@@ -122,32 +122,100 @@ function scenery(){
 window.addEventListener('scroll',()=>{
  if(!reduce&&scrollY<=innerHeight+100)$('#water').style.setProperty('--shift',Math.min(scrollY,900)+'px')
 },{passive:true})
-function celebrate(){
+const shot=$('.shot'),still=shot.querySelector('canvas'),endBar=$('.ending')
+let revealTimer
+function revealEnd(){
+ clearTimeout(revealTimer)
+ endBar.classList.remove('waiting')
+}
+function celebrate(keyboard){
  const r=board.getBoundingClientRect()
- finish.querySelector('p').textContent=Frame.t(won.size===3?'Continue through 100 worlds on iPhone and iPad.':scenes[index][5])
- $('.advance').textContent=won.size===3?Frame.t('Explore Frame')+' →':words.next+' →'
- big.poster=source.src
- big.src=movie.currentSrc||movie.src
- const time=movie.currentTime
- big.currentTime=time
+ const all=won.size===3
+ finish.querySelector('p').textContent=Frame.t(scenes[index][5])
+ $('.advance').textContent=all?Frame.t('Explore Frame')+' →':words.next+' →'
+ $('.again').textContent=words.reshuffle
+ resumeGame=playing
+ const autoplay=playing&&!reduce&&!Frame.slow
+ const g=still.getContext('2d')
+ if(movie.readyState>=2||source.naturalWidth)g.drawImage(movie.readyState>=2?movie:source,0,0,1080,1080)
+ shot.classList.remove('running')
+ shot.style.transformOrigin=['40% 40%','50% 62%','43% 26%'][index]
+ big.src='media/finale-'+index+'.mp4'
+ big.preload=autoplay?'auto':'none'
+ playing=autoplay
  finish.showModal()
+ $('.advance').focus({preventScroll:true})
+ if(autoplay&&!keyboard){
+  endBar.classList.add('waiting')
+  revealTimer=setTimeout(revealEnd,2100)
+ }
  sync()
- const size=Math.min(innerHeight,innerWidth)
- if(!reduce)big.animate([{transform:'translate('+(r.left+r.width/2-innerWidth/2)+'px,'+(r.top+r.height/2-innerHeight/2)+'px) scale('+r.width/size+')',borderRadius:'4%'},{transform:'none',borderRadius:0}],{duration:630,easing:'cubic-bezier(.22,.7,.25,1)'})
+ const side=Math.min(innerHeight,innerWidth)
+ if(!reduce)shot.animate([{transform:'translate('+(r.left+r.width/2-innerWidth/2)+'px,'+(r.top+r.height/2-innerHeight/2)+'px) scale('+r.width/side+')',borderRadius:'4%'},{transform:'none',borderRadius:0}],{duration:570,easing:'cubic-bezier(.22,.7,.25,1)'})
+}
+big.onplaying=()=>{
+ if(!finish.open)return
+ const show=()=>{
+  if(!finish.open||big.paused)return
+  shot.classList.add('running')
+  if(endBar.classList.contains('waiting')){
+   clearTimeout(revealTimer);revealTimer=setTimeout(revealEnd,2080)
+  }
+ }
+ if(big.requestVideoFrameCallback)big.requestVideoFrameCallback(show)
+ else requestAnimationFrame(show)
+}
+big.onended=()=>{playing=false;revealEnd();sync()}
+big.onerror=()=>{if(finish.open){playing=false;revealEnd();sync()}}
+finish.onkeydown=finish.onpointerdown=revealEnd
+finish.onpointermove=e=>{if(e.movementX||e.movementY)revealEnd()}
+function flyOut(){
+ if(reduce)return
+ const r=board.getBoundingClientRect()
+ const panel=document.createElement('div')
+ panel.className='curtain';panel.inert=true
+ Object.assign(panel.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',overflow:'visible'})
+ const img=finish.open&&big.readyState>=2?big:movie.readyState>=2?movie:source
+ if(!img.videoWidth&&!img.naturalWidth)return
+ const side=1080/size
+ const animations=[]
+ for(let k=0;k<size*size;k++){
+  const c=document.createElement('canvas'),x=k%size,y=Math.floor(k/size)
+  c.width=c.height=side
+  c.getContext('2d').drawImage(img,x*side,y*side,side,side,0,0,side,side)
+  Object.assign(c.style,{position:'absolute',width:100/size+'%',height:100/size+'%',left:x*100/size+'%',top:y*100/size+'%'})
+  panel.append(c)
+  animations.push(c.animate([{transform:'none',opacity:1},{transform:'translate('+((1-x)*15)+'%,-28%) scale(.91)',opacity:1,offset:.3},{transform:'translate('+((size/2-x)*60)+'%,-135%) rotate('+(k%2?13:-12)+'deg) scale(.24)',opacity:0}],{delay:55*(x+y)+k%3*24,duration:540,easing:'ease-in',fill:'both'}).finished)
+ }
+ document.body.append(panel)
+ Promise.allSettled(animations).then(()=>panel.remove())
+ board.addEventListener('pointerdown',()=>panel.remove(),{once:true})
 }
 function advance(){
  const i=[1,2,3].map(n=>(index+n)%3).find(n=>!won.has(n))
- load(i??(index+1)%3)
+ if(i==null){
+  finish.close()
+  const heading=$('#discover h2')
+  heading.tabIndex=-1;heading.focus({preventScroll:true})
+  $('#discover').scrollIntoView()
+  return
+ }
+ flyOut()
+ finish.close()
+ load(i,true)
  tiles[layouts[index][0][0]].focus({preventScroll:true})
 }
 $('.exit').onclick=()=>finish.close()
-$('.advance').onclick=()=>{
- finish.close()
- if(won.size===3){$('#plus').scrollIntoView();$('#plus h2').tabIndex=-1;$('#plus h2').focus({preventScroll:true})}
- else advance()
+$('.advance').onclick=advance
+$('.again').onclick=()=>{finish.close();reset('shuffle');tiles[0].focus({preventScroll:true})}
+finish.onclose=()=>{
+ revealEnd();big.pause();big.removeAttribute('src');big.load()
+ shot.classList.remove('running')
+ playing=resumeGame
+ sync()
 }
-finish.onclose=()=>{big.pause();if(solved&&big.readyState>=1)movie.currentTime=big.currentTime;sync()}
-$('.stop').onclick=()=>{playing=!playing;sync()}
+$('.stop').onclick=()=>{playing=!playing;if(big.ended)big.currentTime=0;sync()}
+let resumeGame=false
 dialog.addEventListener('close',sync)
 $('#watch').addEventListener('click',sync)
 function warm(){
@@ -189,7 +257,7 @@ function sync(){
  btn.title=btn.getAttribute('aria-label')
  btn.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(playing?'M9 5V19M15 5V19':'M7 4L20 12 7 20Z')+'"/></svg>'
  $('.stop').textContent=playing?words.pause:words.resume
- if(finish.open&&playing&&!document.hidden)big.play().catch(()=>{})
+ if(finish.open&&playing&&!document.hidden)big.play().catch(e=>{if(finish.open&&e.name!=='AbortError'){playing=false;revealEnd();sync()}})
  else big.pause()
  if(!finish.open&&playing&&visible&&!document.hidden&&!dialog.open)movie.play().catch(e=>{if(e.name==='NotAllowedError'){playing=false;sync()}})
  else movie.pause()
@@ -200,7 +268,7 @@ function render(){
  const resetTitle=solved?words.reshuffle:words.playAgain
  $('#reset').title=resetTitle;$('#reset').setAttribute('aria-label',resetTitle)
  $('#reset path').setAttribute('d',solved?'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c6 0 6-12 12-12h3m-3-3 3 3-3 3':'M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10')
- board.classList.toggle('whole',solved||preview)
+ board.classList.toggle('whole',(solved&&!board.classList.contains('joining'))||preview)
  $('#peek').setAttribute('aria-pressed',preview)
  const peek=$('#peek')
  peek.title=preview?words.backToPuzzle:Frame.t('Preview the picture')
@@ -209,7 +277,7 @@ function render(){
  $('#peek').hidden=solved;$('#next').hidden=!solved
  tiles.forEach((b,i)=>{
  const wrong=i!==order[i]||turns[i]!==0
- b.className=preview?'':(wrong?'mark ':'')+(i===pick?'chosen':'')
+ b.className=preview||solved?'':(wrong?'mark ':'')+(i===pick?'chosen':'')
  b.classList.toggle('neighbor',!preview&&index===1&&neighbors(i,pick))
  b.disabled=solved||preview
  b.setAttribute('aria-pressed',pick===i)
@@ -228,7 +296,7 @@ function persist(){
 function choose(i,origin){
  if(solved||preview)return
  board.classList.remove('hint')
- const keyboard=tiles[i].matches(':focus-visible')
+ const keyboard=tiles[i].matches(':focus-visible')&&document.activeElement===tiles[i]
  if(index===2){
   remember()
   turns[i]=(turns[i]+1)%4
@@ -254,15 +322,19 @@ function choose(i,origin){
  solved=order.every((n,k)=>k===n&&!turns[k])
  if(solved){
   won.add(index);labels()
+  if(!reduce){
+   board.classList.add('joining')
+   setTimeout(()=>{board.classList.remove('joining');if(solved)board.classList.add('whole')},375)
+  }
   const turn=token
-  setTimeout(()=>{if(turn===token&&solved&&!dialog.open&&!document.hidden)celebrate()},reduce?0:640)
+  setTimeout(()=>{if(turn===token&&solved&&!dialog.open&&!document.hidden)celebrate(keyboard)},reduce?0:735)
  }
  cue(solved?6:10)
  persist();render()
  if(solved&&keyboard)$('#next').focus({preventScroll:true})
 }
 function reset(restore=false){
- cancelContact();token++;if(drag)Object.assign(drag.b.style,{translate:'',zIndex:'',pointerEvents:''});drag=null
+ board.classList.remove('joining');cancelContact();token++;if(drag)Object.assign(drag.b.style,{translate:'',zIndex:'',pointerEvents:''});drag=null
  tiles.forEach(t=>t.getAnimations().forEach(a=>a.cancel()))
  order=tiles.map((_,i)=>i)
  turns=order.map(()=>0)
@@ -278,11 +350,11 @@ function reset(restore=false){
  preview=false;pick=-1;board.classList.toggle('hint',!solved&&!reduce)
  persist();render()
 }
-function load(i){
+function load(i,fromWin=false){
  silence();cancelContact();clearTimeout(timer)
  const current=board.cloneNode(true)
  current.removeAttribute('id')
- if(index!=null&&!reduce){
+ if(index!=null&&!reduce&&!fromWin){
   const r=board.getBoundingClientRect()
   current.className='curtain'; current.inert=true
   current.querySelectorAll('canvas').forEach((el,k)=>el.getContext('2d').drawImage(tiles[k].firstChild,0,0))
@@ -299,12 +371,14 @@ function load(i){
  source=new Image();source.onload=paint;source.src='press/covers/'+(i+2)+'.webp?v=2'
  movie.pause();movie.preload=visible&&playing?'auto':'none';movie.src='press/loops/'+file+'.mp4';movie.load()
  reset(true);sync()
- if(!reduce)board.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
+ if(!reduce&&!fromWin)board.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
 }
 $('#motion').onclick=()=>{playing=!playing;sync()}
 $('#reset').onclick=()=>{silence();reset(solved?'shuffle':false)}
 $('#peek').onclick=()=>{preview=!preview;render()}
 $('#next').onclick=advance
+window.addEventListener('blur',cancelContact)
+window.addEventListener('resize',cancelContact)
 document.addEventListener('visibilitychange',sync)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(board)
 document.addEventListener('keydown',e=>{
