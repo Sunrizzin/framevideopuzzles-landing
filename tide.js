@@ -21,7 +21,7 @@ for(const element of [guide,$('#next'),$('.stop'),$('.exit'),$('#motion'),$('#re
 $('#reset').setAttribute('aria-label',words.playAgain)
 $('#next').textContent=words.next+' →'
 $('.exit').textContent=words.backToPuzzle
-let index,order,pick=-1,solved=false,preview=false,playing=!reduce,visible=true,frame,source
+let index,order,pick=-1,solved=false,preview=false,playing=!reduce,visible=false,frame,source
 const movie=document.createElement('video');movie.muted=true;movie.loop=true;movie.playsInline=true;movie.hidden=true;document.body.append(movie)
 const tiles=Array.from({length:9},(_,i)=>{
  const b=document.createElement('button')
@@ -165,7 +165,7 @@ function load(i){
  $('h1').innerHTML=one+' <span>'+two+'</span>'
  tabs.forEach((t,j)=>t.setAttribute('aria-current',i===j))
  source=new Image();source.onload=paint;source.src='press/covers/'+(i+2)+'.webp?v=2'
- movie.pause();movie.src='press/loops/'+file+'.mp4';movie.load()
+ movie.pause();movie.preload=visible?'auto':'none';movie.src='press/loops/'+file+'.mp4';movie.load()
  reset();sync()
  if(!reduce)board.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:450,easing:'ease-out'})
 }
