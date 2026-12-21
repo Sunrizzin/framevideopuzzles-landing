@@ -137,9 +137,11 @@ function celebrate(keyboard){
  resumeGame=playing
  const autoplay=playing&&!reduce&&!Frame.slow
  const g=still.getContext('2d')
- if(movie.readyState>=2||source.naturalWidth)g.drawImage(movie.readyState>=2?movie:source,0,0,1080,1080)
+ g.clearRect(0,0,1080,1080)
+ tiles.forEach((b,k)=>g.drawImage(b.firstChild,k%size*1080/size,Math.floor(k/size)*1080/size))
  shot.classList.remove('running')
  shot.style.transformOrigin=['40% 40%','50% 62%','43% 26%'][index]
+ $('.stop').hidden=false
  big.src='media/finale-'+index+'.mp4'
  big.preload=autoplay?'auto':'none'
  playing=autoplay
@@ -166,7 +168,12 @@ big.onplaying=()=>{
  else requestAnimationFrame(show)
 }
 big.onended=()=>{playing=false;revealEnd();sync()}
-big.onerror=()=>{if(finish.open){playing=false;revealEnd();sync()}}
+big.onerror=()=>{
+ if(!finish.open)return
+ shot.classList.remove('running')
+ playing=false;revealEnd();sync()
+ $('.stop').hidden=true
+}
 finish.onkeydown=finish.onpointerdown=revealEnd
 finish.onpointermove=e=>{if(e.movementX||e.movementY)revealEnd()}
 function flyOut(){
@@ -174,22 +181,32 @@ function flyOut(){
  const r=board.getBoundingClientRect()
  const panel=document.createElement('div')
  panel.className='curtain';panel.inert=true
+ if(finish.open){
+  const from=shot.getBoundingClientRect()
+  panel.animate([{transform:'translate('+(from.x+from.width/2-r.x-r.width/2)+'px,'+(from.y+from.height/2-r.y-r.height/2)+'px) scale('+from.width/r.width+')'},{transform:'none'}],{duration:320,easing:'ease-out'})
+ }
  Object.assign(panel.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',overflow:'visible'})
  const img=finish.open&&big.readyState>=2?big:movie.readyState>=2?movie:source
+ const zoom=img===big?(new DOMMatrix(getComputedStyle(big).transform)).a:1
+ const crop=540*(1-1/zoom)
+ const [ox,oy]=getComputedStyle(big).transformOrigin.split(' ').map(parseFloat)
+ const sidePx=big.clientWidth||1
  if(!img.videoWidth&&!img.naturalWidth)return
  const side=1080/size
  const animations=[]
  for(let k=0;k<size*size;k++){
   const c=document.createElement('canvas'),x=k%size,y=Math.floor(k/size)
   c.width=c.height=side
-  c.getContext('2d').drawImage(img,x*side,y*side,side,side,0,0,side,side)
+  c.getContext('2d').drawImage(img,2*crop*ox/sidePx+x*side/zoom,2*crop*oy/sidePx+y*side/zoom,side/zoom,side/zoom,0,0,side,side)
   Object.assign(c.style,{position:'absolute',width:100/size+'%',height:100/size+'%',left:x*100/size+'%',top:y*100/size+'%'})
   panel.append(c)
   animations.push(c.animate([{transform:'none',opacity:1},{transform:'translate('+((1-x)*15)+'%,-28%) scale(.91)',opacity:1,offset:.3},{transform:'translate('+((size/2-x)*60)+'%,-135%) rotate('+(k%2?13:-12)+'deg) scale(.24)',opacity:0}],{delay:55*(x+y)+k%3*24,duration:540,easing:'ease-in',fill:'both'}).finished)
  }
  document.body.append(panel)
  Promise.allSettled(animations).then(()=>panel.remove())
- board.addEventListener('pointerdown',()=>panel.remove(),{once:true})
+ const interrupt=()=>panel.remove()
+ board.addEventListener('pointerdown',interrupt,{once:true})
+ Promise.allSettled(animations).then(()=>board.removeEventListener('pointerdown',interrupt))
 }
 function advance(){
  const i=[1,2,3].map(n=>(index+n)%3).find(n=>!won.has(n))
@@ -307,7 +324,7 @@ function choose(i,origin){
   const dx=j%size-i%size,dy=Math.floor(j/size)-Math.floor(i/size)
   if(index===1&&Math.abs(dx)+Math.abs(dy)!==1){
    pick=j;render()
-   guide.textContent=words.nearHelp
+   guide.textContent='';requestAnimationFrame(()=>{if(index===1&&pick===j)guide.textContent=words.nearHelp})
    if(!reduce)board.querySelectorAll('.neighbor').forEach(b=>b.animate([{opacity:1},{opacity:.64},{opacity:1}],{duration:280}))
    return
   }
@@ -321,12 +338,12 @@ function choose(i,origin){
  }
  solved=order.every((n,k)=>k===n&&!turns[k])
  if(solved){
+  const turn=token
   won.add(index);labels()
   if(!reduce){
    board.classList.add('joining')
-   setTimeout(()=>{board.classList.remove('joining');if(solved)board.classList.add('whole')},375)
+   setTimeout(()=>{if(turn!==token)return;board.classList.remove('joining');if(solved)board.classList.add('whole')},375)
   }
-  const turn=token
   setTimeout(()=>{if(turn===token&&solved&&!dialog.open&&!document.hidden)celebrate(keyboard)},reduce?0:735)
  }
  cue(solved?6:10)
@@ -334,7 +351,7 @@ function choose(i,origin){
  if(solved&&keyboard)$('#next').focus({preventScroll:true})
 }
 function reset(restore=false){
- board.classList.remove('joining');cancelContact();token++;if(drag)Object.assign(drag.b.style,{translate:'',zIndex:'',pointerEvents:''});drag=null
+ board.classList.remove('joining');cancelContact();token++
  tiles.forEach(t=>t.getAnimations().forEach(a=>a.cancel()))
  order=tiles.map((_,i)=>i)
  turns=order.map(()=>0)
@@ -390,7 +407,7 @@ document.addEventListener('keydown',e=>{
 let contact
 function cancelContact(){
  clearTimeout(contact?.timer);contact=null
- if(drag?.id==='finger')drop({pointerId:'finger',type:'pointercancel'})
+ if(drag)drop({pointerId:drag.id,type:'pointercancel'})
 }
 board.addEventListener('touchstart',e=>{
  cancelContact()
@@ -472,7 +489,7 @@ board.addEventListener('keydown',e=>{
  tiles[i+delta]?.focus()
 })
 window.addEventListener('frame-lang',()=>{labels();render();sync()})
-window.addEventListener('frame-motion',()=>{reduce=!Frame.motion();playing=!reduce;sync()})
+window.addEventListener('frame-motion',()=>{reduce=!Frame.motion();playing=!reduce;resumeGame=playing;if(reduce)revealEnd();sync()})
 load(scenes[saved.current]?saved.current:0)
 if(!reduce&&!Frame.get('introduced',false)){
  Frame.save('introduced',true)

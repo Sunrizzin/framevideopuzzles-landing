@@ -999,4 +999,4 @@ const dictionary={
     "reshuffle": "重新打亂",
     "tileSound": "拼塊音效"
   }
-}
+};
