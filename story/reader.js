@@ -1,31 +1,35 @@
-const slider=document.querySelector('#layers'),label=document.querySelector('#layerLabel')
-const sheets=document.querySelectorAll('.layerbox img')
-const names=['Sky','Sun','Hills','Shore','Lighthouse','Boat','Traveler','Light']
+const slider=document.querySelector('#depth'),sheets=document.querySelectorAll('.stack img'),out=document.querySelector('output')
+const names=['Traveler','Sky','Sun','Hills','Shore and trees','Lighthouse','Boat','Light']
+let manual=false
 function reveal(){
  const n=Number(slider.value)
- sheets.forEach((s,i)=>s.classList.toggle('off',i>=n))
- label.textContent=n+' / 8 · '+names[n-1]
- slider.setAttribute('aria-valuetext',names[n-1]+', layer '+n+' of 8')
+ sheets.forEach((s,i)=>s.classList.toggle('off',i!==7&&i>=n-1))
+ out.textContent=n+' / 8 · '+names[n-1]
+ slider.setAttribute('aria-valuetext',names[n-1]+', '+n+' of 8')
 }
-slider.oninput=reveal
-reveal()
-let manual=false
-slider.addEventListener('pointerdown',()=>manual=true)
-slider.addEventListener('keydown',()=>manual=true)
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const container=document.querySelector('.layerbox')
- function unfold(){
+slider.oninput=()=>{manual=true;reveal()}
+function scrollLayers(){
  if(manual)return
- const top=container.getBoundingClientRect().top
- if(top>innerHeight)return
- slider.value=Math.max(1,Math.min(8,Math.round((1-top/innerHeight)*12)))
+ const r=document.querySelector('.stack').getBoundingClientRect()
+ slider.value=1+Math.round(7*Math.min(1,Math.max(0,(innerHeight-r.top)/Math.min(innerHeight,r.height+80))))
  reveal()
- }
- addEventListener('scroll',unfold,{passive:true});unfold()
 }
-let variation=0
-document.querySelector('#change').onclick=()=>{
- variation=(variation+1)%4
- document.querySelector('#variant').src='bay'+variation+'.svg'
- document.querySelector('#variantName').textContent=['Rose dusk','Apricot evening','Blue hour','Winter light'][variation]
+reveal()
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ window.addEventListener('scroll',scrollLayers,{passive:true});scrollLayers()
+}
+const times=document.querySelector('#times'),bay=document.querySelector('#bay')
+;['Rose dusk','Apricot evening','Blue hour','Winter light'].forEach((label,i)=>{
+ const b=document.createElement('button')
+ b.textContent=label;b.setAttribute('aria-pressed',!i)
+ b.onclick=()=>{
+  bay.src='bay'+i+'.svg';bay.alt='Coastal study — '+label
+  Array.from(times.children).forEach(t=>t.setAttribute('aria-pressed',t===b))
+ }
+ times.append(b)
+})
+const range=document.querySelector('#compare')
+range.oninput=()=>{
+ document.querySelector('.compare').style.setProperty('--divide',range.value+'%')
+ range.setAttribute('aria-valuetext',range.value+'% early illustration')
 }

@@ -1,29 +1,40 @@
-for (const film of document.querySelectorAll('video')) {
-  const title = film.closest('figure').querySelector('h3').textContent
-  const play = document.createElement('button')
-  play.className = 'play'
-  play.setAttribute('aria-label', 'Play ' + title)
-  const cover = document.createElement('img')
-  cover.src = film.poster
-  cover.alt = ''
-  play.append(cover)
-  film.before(play)
-  film.hidden = true
-  play.onclick = async () => {
-    film.hidden = false
-    play.hidden = true
-    try {
-      await film.play()
-      film.focus({preventScroll: true})
-    } catch {
-      film.hidden = true
-      play.hidden = false
-      play.focus({preventScroll: true})
-    }
-  }
-  film.onplay = () => {
-    for (const other of document.querySelectorAll('video')) {
-      if (other !== film) other.pause()
-    }
-  }
+const viewer=document.querySelector('#viewer'),photo=viewer.querySelector('img'),video=viewer.querySelector('video')
+const mode=document.querySelector('#mode'),worlds=Array.from(document.querySelectorAll('.gallery figure'))
+let current=0,film=false,start
+function show(i){
+ current=(i+worlds.length)%worlds.length
+ const f=worlds[current],downloads=f.querySelectorAll('a')
+ photo.hidden=film;video.hidden=!film
+ video.pause()
+ photo.src=downloads[0].href
+ photo.alt=f.querySelector('p').textContent
+ video.poster=f.querySelector('img').src
+ video.setAttribute('aria-label',photo.alt)
+ if(film){
+  video.src=downloads[1].href
+  video.play().catch(()=>{})
+ }
+ mode.textContent=film?'View still':'Watch film'
+ viewer.querySelector('p').textContent=(current+1)+' / 12 · '+f.querySelector('h3').textContent
 }
+worlds.forEach((f,i)=>f.querySelector('button').onclick=()=>{film=false;viewer.showModal();show(i)})
+mode.onclick=()=>{film=!film;show(current)}
+viewer.querySelector('#dismiss').onclick=()=>viewer.close()
+viewer.onclose=()=>{video.pause();video.removeAttribute('src');video.load()}
+viewer.querySelector('#prev').onclick=()=>show(current-1)
+viewer.querySelector('#forward').onclick=()=>show(current+1)
+viewer.onkeydown=e=>{
+ if(e.target!==video&&['ArrowLeft','ArrowRight'].includes(e.key))show(current+(e.key==='ArrowLeft'?-1:1))
+}
+viewer.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+viewer.ontouchend=e=>{
+ const end=e.changedTouches[0]
+ if(start&&Math.abs(start.clientX-end.clientX)>Math.max(52,Math.abs(start.clientY-end.clientY)*2))show(current+(end.clientX<start.clientX?1:-1))
+ start=null
+}
+document.querySelectorAll('.copy').forEach(button=>button.onclick=async()=>{
+ const p=button.previousElementSibling
+ try{await navigator.clipboard.writeText(p.textContent);button.textContent='Copied'}
+ catch{const range=document.createRange();range.selectNodeContents(p);const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent='Text selected. Use Copy.'}
+ setTimeout(()=>button.textContent='Copy text',2800)
+})
