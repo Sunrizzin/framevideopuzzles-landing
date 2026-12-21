@@ -18,7 +18,7 @@ body[data-page=story] :is(#allMotion,#menu){border-color:#30263c80}
 #picker .won:before{content:'✓ ';color:var(--mint)}
 #progress{color:var(--mint);font-size:15px;letter-spacing:.08em;margin-bottom:4px}
 #board button,.curtain button{width:calc(100% / var(--size));height:calc(100% / var(--size))}
-#board button{touch-action:pinch-zoom}
+#board button{touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #board button:focus-visible{z-index:4;outline:3px solid white;outline-offset:-6px;box-shadow:inset 0 0 0 8px #11192f}
 #board.hint .mark:not(.chosen) canvas{animation:invite .85s 3.2s ease-in-out}
 @keyframes invite{50%{transform:scale(.9) translateY(-4%)}}
@@ -176,3 +176,7 @@ header .brand{flex-shrink:0}
 .origin cite{display:block;font:inherit;font-size:.78em;margin-top:1em}
 .origin{margin:0 auto 3rem;max-width:56ch;border-inline-start:3px solid #ff633b;padding-inline-start:1.2em}
 header .brand{min-height:44px}
+
+#peek[aria-pressed=true]{color:#241b2e;background:#ffdf9a}
+#board button.held canvas{transform:scale(.94)}
+#take{word-break:normal;overflow-wrap:normal}

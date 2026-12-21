@@ -16,8 +16,28 @@ const Frame=(()=>{
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggleMenu(false);menu.focus()}})
  document.addEventListener('click',e=>{if(!menu.contains(e.target))toggleMenu(false)})
  const language=document.querySelector('#language')
- const requested=new URLSearchParams(location.search).get('lang')||get('lang','en')
- const lang=Object.hasOwn(dictionary,requested)?requested:'en'
+ // Only reviewed translations participate in automatic detection.
+ function matchLocale(value){
+  if(!value)return
+  const lower=value.toLowerCase()
+  const exact=Object.keys(dictionary).find(k=>k.toLowerCase()===lower)
+  if(exact)return exact
+  if(/^zh-(tw|hk|mo|hant)/.test(lower))return 'zh-Hant'
+  const root=lower.split('-')[0]
+  if(Object.hasOwn(dictionary,root))return root
+ }
+ function preferred(){
+  const link=matchLocale(new URLSearchParams(location.search).get('lang'))
+  if(link)return link
+  const visit=get('visitLanguage',null)
+  if(visit)return visit
+  try{
+   const stored=matchLocale(localStorage.getItem('frame.language'))
+   if(stored)return stored
+  }catch{}
+  return navigator.languages.map(matchLocale).find(k=>/^(en|ru)(-|$)/.test(k))||'en'
+ }
+ const lang=preferred()
  for(const code of Object.keys(dictionary)){
   const name=new Intl.DisplayNames([code],{type:'language'}).of(code)
   language.add(new Option(name,code,false,code===lang))
@@ -47,7 +67,7 @@ const Frame=(()=>{
    }
   }catch{language.value=api.lang;return}
   if(code!==language.value)return
-  strings=data;api.lang=code;save('lang',code)
+  strings=data;api.lang=code
   root.lang=code;root.dir=['ar','he','ur'].includes(code)?'rtl':'ltr'
   document.title=t(originalTitle)
   for(const [node,original] of texts)node.nodeValue=original.replace(original.trim(),()=>t(original.trim()))
@@ -56,11 +76,16 @@ const Frame=(()=>{
  }
  language.onchange=()=>{
   const url=new URL(location.href);url.searchParams.delete('lang');history.replaceState(null,'',url)
-  return localize(language.value)
+  const value=language.value
+  return localize(value).then(()=>{
+   if(api.lang!==value)return
+   try{localStorage.setItem('frame.language',value);save('visitLanguage',null)}
+   catch{save('visitLanguage',value)}
+  })
  }
  window.addEventListener('DOMContentLoaded',()=>localize(lang))
  window.addEventListener('pageshow',e=>{
-  if(e.persisted){language.value=get('lang',lang);localize(language.value);setMotion(get('motion',active))}
+  if(e.persisted){language.value=preferred();localize(language.value);setMotion(get('motion',active))}
  })
  const hour=new Date().getHours()
  root.dataset.light=hour>=7&&hour<18?'day':'night'

@@ -18,7 +18,7 @@ function show(i){
  const take=viewer.querySelector('#take'),bundle=viewer.querySelector('#bundle')
  const asset=downloads[film?1:0]
  take.href=asset.href
- take.textContent=asset.textContent+' '+asset.getAttribute('aria-label').split(', ').at(-1)
+ take.textContent=asset.textContent+' '+asset.getAttribute('aria-label').split(', ').at(-1).replace(/(\d)\s+(?=[KM]B)/gi,'$1\u00a0')
  bundle.href=downloads[0].href.replace('/art/','/worlds/').replace(/\.jpg$/,'.zip')
  viewer.querySelector('p').textContent=(current+1)+' / 12 · '+f.querySelector('h3').textContent
 }

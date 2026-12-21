@@ -35,7 +35,6 @@ body[data-page=home] header,body[data-page=press] header{position:absolute;inset
 #water img:nth-child(2){transform:translateY(calc(var(--shift)*.07))}
 #water img:last-child{transform:none}
 #water:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#08152ae0 0%,#091629a8 40%,#10163014 83%),linear-gradient(#07122699,transparent 28%,transparent 68%,#0b1528)}
-#board button{touch-action:none}
 #board button.mark:after{box-shadow:inset 0 0 0 2px #30263c,0 0 0 1px #30263c}
 #board.whole{filter:none}
 .curtain{position:fixed;pointer-events:none;z-index:5;overflow:hidden;border-radius:3%}
@@ -126,7 +125,6 @@ input[type=range]{width:100%;accent-color:#ffd284;height:44px;cursor:pointer;mar
 .panorama{background-position:center bottom;background-size:100% 100%,cover;padding-bottom:16px}
 @media(max-width:740px){.panorama{background-size:100% 100%,auto 83%;background-position:center,46% top;background-repeat:no-repeat}}
 body[data-page=story] #watch{border-color:#30263c80}
-#board button.mark{touch-action:none}
 #board button.chosen:not(.mark){outline:3px solid white;outline-offset:-6px}
 .curtain button{min-width:0;min-height:0}
 #help select{font:inherit;color:inherit;background:#0b1528;border:1px solid #fff8;border-radius:8px;padding:10px;max-width:100%}

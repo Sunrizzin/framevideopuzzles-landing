@@ -132,6 +132,10 @@ function sync(){
 function render(){
  board.classList.toggle('whole',solved||preview)
  $('#peek').setAttribute('aria-pressed',preview)
+ const peek=$('#peek')
+ peek.title=preview?words.backToPuzzle:Frame.t('Preview the picture')
+ peek.setAttribute('aria-label',peek.title)
+ peek.querySelector('svg').innerHTML=preview?'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>':'<path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/>'
  $('#peek').hidden=solved;$('#next').hidden=!solved
  tiles.forEach((b,i)=>{
  const wrong=i!==order[i]||turns[i]!==0
@@ -141,7 +145,7 @@ function render(){
  b.setAttribute('aria-label',(i+1)+(wrong?' • '+(index===2?words.turnHelp:words.swapToSolve):' ✓'))
  })
  const count=order.filter((n,i)=>n!==i||turns[i]).length
- guide.textContent=solved?Frame.t(scenes[index][5]):preview?words.backToPuzzle:index===2?words.turnHelp:index===1?words.nearHelp:pick!==-1&&count===2?words.welcomeOther:count===2?words.welcomeSwap:words.swapToSolve
+ guide.textContent=solved?Frame.t(scenes[index][5]):preview?'':index===2?words.turnHelp:index===1?words.nearHelp:pick!==-1&&count===2?words.welcomeOther:count===2?words.welcomeSwap:words.swapToSolve
  $('#progress').textContent=won.size+' / 3'
  paint()
 }
@@ -181,7 +185,7 @@ function choose(i,origin){
  if(solved&&keyboard)$('#next').focus({preventScroll:true})
 }
 function reset(restore=false){
- token++;if(drag)Object.assign(drag.b.style,{translate:'',zIndex:'',pointerEvents:''});drag=null
+ cancelContact();token++;if(drag)Object.assign(drag.b.style,{translate:'',zIndex:'',pointerEvents:''});drag=null
  tiles.forEach(t=>t.getAnimations().forEach(a=>a.cancel()))
  order=tiles.map((_,i)=>i)
  turns=order.map(()=>0)
@@ -222,7 +226,49 @@ $('#peek').onclick=()=>{preview=!preview;render()}
 $('#next').onclick=advance
 document.addEventListener('visibilitychange',sync)
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(board)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&preview&&!document.querySelector('dialog[open]')){
+  preview=false;render();$('#peek').focus({preventScroll:true})
+ }
+})
+// Allow a normal swipe to scroll. Claim only a deliberate long press.
+let contact
+function cancelContact(){
+ clearTimeout(contact?.timer);contact=null
+ if(drag?.id==='finger')drop({pointerId:'finger',type:'pointercancel'})
+}
+board.addEventListener('touchstart',e=>{
+ cancelContact()
+ const b=e.target.closest('button')
+ if(index===2||!b||b.disabled||e.touches.length!==1)return
+ const {clientX:x,clientY:y}=e.touches[0]
+ contact={x,y,timer:setTimeout(()=>{
+  drag={id:'finger',x,y,b}
+  b.classList.add('held')
+ },240)}
+},{passive:true})
+board.addEventListener('touchmove',e=>{
+ if(!contact)return
+ const {clientX,clientY}=e.touches[0]
+ if(!drag||drag.id!=='finger'){
+  if(Math.hypot(clientX-contact.x,clientY-contact.y)>6)cancelContact()
+  return
+ }
+ if(!e.cancelable)return cancelContact()
+ e.preventDefault()
+ board.onpointermove({pointerId:'finger',clientX,clientY})
+},{passive:false})
+board.addEventListener('touchend',e=>{
+ if(drag?.id==='finger'){
+  const {clientX,clientY}=e.changedTouches[0]
+  if(drag.moved&&e.cancelable)e.preventDefault()
+  drop({pointerId:'finger',type:'pointerup',clientX,clientY})
+ }
+ cancelContact()
+},{passive:false})
+board.addEventListener('touchcancel',cancelContact)
 board.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||drag)return
  const button=e.target.closest('button')
  if(index!==2&&button&&!button.disabled&&e.isPrimary&&e.button===0){
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,b:button}
@@ -241,8 +287,9 @@ board.addEventListener('click',e=>{if(blockClick&&e.detail){e.stopImmediatePropa
 function drop(e){
  if(!drag||drag.id!==e.pointerId)return
  const {b,moved,x:dragX,y:dragY}=drag;drag=null
+ b.classList.remove('held')
  if(!moved)return
- const j=tiles.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))
+ const j=e.type!=='pointerup'?-1:tiles.indexOf(document.elementFromPoint(e.clientX,e.clientY)?.closest('button'))
  Object.assign(b.style,{translate:'',zIndex:'',pointerEvents:''})
  blockClick=true;setTimeout(()=>blockClick=false,50)
  if(e.type==='pointerup'&&j>=0&&tiles[j]!==b){pick=tiles.indexOf(b);choose(j,{x:e.clientX-dragX,y:e.clientY-dragY})}
