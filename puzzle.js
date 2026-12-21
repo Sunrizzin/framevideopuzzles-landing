@@ -88,7 +88,7 @@ function swap(i){
       }
     }
     if (solved) {
-      lit.src='media/lit.jpg'
+      lit.src=new URL('lit.jpg',film.poster).href
       const t = Math.min(waiting.currentTime,6.8-waiting.currentTime)
       waiting.pause()
       film = ending

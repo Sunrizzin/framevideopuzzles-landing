@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The story of Frame — Video Puzzles</title>
+<meta name="description" content="Piece together moving landscapes in Frame. Try a puzzle here, then explore 100 worlds offline on iPhone and iPad. Your first 20 puzzles are free.">
+<meta name="theme-color" content="#19142f">
+<link rel="canonical" href="https://framevideopuzzles.app/story/">
+<meta property="og:image" content="https://framevideopuzzles.app/media/lit.jpg">
+<link rel="icon" href="../media/mark.png">
+<link rel="stylesheet" href="../frame.css?v=10"><link rel="stylesheet" href="../editorial.css">
+<script defer src="../puzzle.js?v=11"></script>
+</head>
+<body>
+<svg style="position:absolute" width="0" height="0" aria-hidden="true"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q23 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+</defs></svg>
+<div class="sky">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header><a class="brand" href="../"><img src="../media/logo.png" alt="">Frame</a>
+<nav><a href="../">Game</a><a href="#layers">Layers</a><a href="../press/">Press kit</a></nav>
+<button id="watch"><svg><use href="#play"/></svg>Watch trailer</button></header>
+<main class="hero story-intro">
+<div class="copy">
+<p class="eyebrow"><span aria-hidden="true">✦</span> The making of Frame</p>
+<h1>Every piece<br>tells a <em>story.</em></h1>
+<p>A boat in the sky. A lighthouse in the water. Swap the two corners, then stay to see what the traveler does.</p>
+<button class="cta" id="start"><svg><use href="#play"/></svg><span>Play a puzzle</span></button>
+<small>Try it here in your browser</small>
+</div>
+<figure id="demo" aria-label="Interactive lighthouse puzzle">
+<video id="waiting" loop muted playsinline preload="metadata" poster="../media/light.jpg" src="../media/wait.mp4" hidden></video>
+<video id="film" muted playsinline preload="metadata" poster="../media/light.jpg" src="../media/light.mp4" hidden></video>
+<div id="board" class="ready" role="group" aria-label="Lighthouse puzzle"></div>
+<noscript><img src="../media/lit.jpg" alt="The lighthouse guides a boat home"><style>#board,#start,#watch,figcaption,.copy small,.toggle{display:none!important}</style></noscript>
+<figcaption><button id="motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button><span id="prompt" role="status">Light the lighthouse</span><button id="peek" aria-label="Show picture" hidden><svg><use href="#eye"/></svg></button><button id="again" aria-label="Shuffle tiles"><svg><use href="#reset"/></svg></button></figcaption>
+</figure>
+</main>
+</div>
+<section class="split"><div><p class="eyebrow">01 &nbsp; / &nbsp; Paper and light</p><h2>Start with <em>the sky.</em></h2><p>A ridge sets the horizon. A beam of light connects two distant points. Slide through this illustration to see how the scene takes shape.</p><a href="making.mp4">Watch the layers come together · 12s</a></div><div><div class="layerbox" role="img" aria-label="Layers of the coastal illustration"><img alt="" src="part0.svg"><img alt="" src="part1.svg"><img alt="" src="part2.svg"><img alt="" src="part3.svg"><img alt="" src="part4.svg"><img alt="" src="part5.svg"><img alt="" src="part6.svg"><img alt="" src="part7.svg"></div><div class="scrub"><input aria-label="Visible layers" id="layers" type="range" min="1" max="8" value="8"><output id="layerLabel" for="layers"></output></div></div></section>
+<section><p class="eyebrow">02 &nbsp; / &nbsp; The red scarf</p><h2>Look for the <em>traveler.</em></h2><p>In one landscape the traveler waits for a train. In another, a whale fills the water overhead. That little red scarf gives you a sense of scale.</p><div class="stories">
+<figure><video playsinline muted loop preload="none" poster="../media/Train.jpg?v=3" data-src="../media/Train.mp4?v=3" aria-label="A traveler boards a train at sunset"></video><button class="toggle" aria-label="Play train scene"><svg><use href="#play"/></svg></button></figure>
+<figure><video playsinline muted loop preload="none" poster="../media/Whale.jpg" data-src="../media/Whale.mp4" aria-label="A whale wakes up as two tiles fall into place"></video><button class="toggle" aria-label="Play whale scene"><svg><use href="#play"/></svg></button></figure>
+</div>
+
+<div id="places"><figure><img src="../press/covers/0.webp" alt="The traveler watches a sailboat return to shore"><figcaption>By the lighthouse</figcaption></figure><figure><img src="../press/covers/1.webp" alt="A train on a viaduct"><figcaption>The last train</figcaption></figure><figure><img src="../press/covers/3.webp" alt="The traveler beneath floating lanterns"><figcaption>Under the lanterns</figcaption></figure><figure><img src="../press/covers/4.webp" alt="The traveler floats beside a ringed planet"><figcaption>Above a distant planet</figcaption></figure></div></section>
+<section class="split"><div><img id="variant" src="bay0.svg" alt="An illustrated bay with changing weather and light"><small id="variantName" role="status">Rose dusk</small></div><div><p class="eyebrow">03 &nbsp; / &nbsp; A changing world</p><h2>Same shore, <em>different evening.</em></h2><p>Frame builds scenes on your device, even offline. The light, seasons and small encounters can change across 100 worlds.</p><p>Try four illustrated studies of the same bay here.</p><button class="outline" id="change">Change the light ↻</button></div></section>
+<section class="split"><div><p class="eyebrow">04 &nbsp; / &nbsp; Made for Apple</p><h2>Room to <em>unfold.</em></h2><p>On iPhone Duo, unfold the screen mid-puzzle and keep every move. On iPad, the artwork has room to breathe.</p><p>Metal renders the moving layers. HDR brings out the lighthouse beam on supported displays. Liquid Glass frames the controls, and a gentle tap confirms the swap.</p></div><div class="rack"><img src="../press/screens/phone-2.jpg" alt="Frame on iPhone"><img src="../press/screens/pad-2.jpg" alt="Frame on iPad"><img src="../press/screens/duo-2.jpg" alt="Frame on iPhone Duo"></div></section>
+<section class="byline"><p class="eyebrow">05 &nbsp; / &nbsp; Behind Frame</p><h2>After the <em>last move.</em></h2><p>What would make someone stay after solving a puzzle?</p><p>In an early train scene, the traveler boarded, rode away and suddenly appeared back on the platform. The puzzle was complete. The journey made no sense.</p><p>Now a second train brings the traveler back. Watch them step out and wait for the next departure. That tiny change gave the scene a reason to repeat.</p><p>Music took a different path. We tried generating a new score for each landscape. In the end, we chose piano recordings and matched each piece to the mood of the picture.</p><p>When the last tile settles, the music fades into a single sound. The player can linger in the gallery and see what happens next.</p><a href="../press/">Download the press kit →</a></section><script src="reader.js"></script><footer><span>© 2026 Frame</span><a href="../story/">Our story</a><a href="../press/">Press kit</a><a href="../privacy.html">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></footer>
+<dialog aria-label="Frame trailer"><button aria-label="Close trailer" id="close">×</button><video controls playsinline muted preload="none" src="../media/story.mp4"></video></dialog>
+</body></html>
