@@ -92,7 +92,10 @@
  }
  if(page==='story'){
   const hero=one('.intro img'),secret=document.createElement('button')
-  hero.before(secret);secret.append(hero);secret.setAttribute('aria-label',Frame.t('Watch the lighthouse'))
+  hero.before(secret);secret.append(hero)
+  const labelLighthouse=()=>secret.setAttribute('aria-label',Frame.t('Watch the lighthouse'))
+  labelLighthouse()
+  window.addEventListener('frame-lang',labelLighthouse)
   secret.onclick=()=>{
    const film=one('.screen:last-child video')||[...document.querySelectorAll('video.film')].at(-1)
    film.scrollIntoView({block:'center',behavior:Frame.motion()?'smooth':'instant'})

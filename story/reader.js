@@ -22,7 +22,8 @@ reveal()
  window.addEventListener('scroll',scrollLayers,{passive:true});scrollLayers()
 }
 const times=document.querySelector('#times'),bay=document.querySelector('#bay')
-;['Rose dusk','Apricot evening','Blue hour','Winter light'].forEach((label,i)=>{
+const evenings=['Rose dusk','Apricot evening','Blue hour','Winter light']
+evenings.forEach((label,i)=>{
  const b=document.createElement('button')
  b.textContent=label;b.setAttribute('aria-pressed',!i)
  b.onclick=()=>{
@@ -32,7 +33,7 @@ const times=document.querySelector('#times'),bay=document.querySelector('#bay')
    bay.after(before)
    before.animate([{opacity:1},{opacity:0}],{duration:600}).onfinish=()=>before.remove()
   }
-  bay.src='bay'+i+'.svg';bay.alt='Coastal study — '+label
+  bay.src='bay'+i+'.svg';bay.alt=Frame.t(label)
   Array.from(times.children).forEach(t=>t.setAttribute('aria-pressed',t===b))
  }
  times.append(b)
@@ -61,4 +62,7 @@ function moveDivider(e){
 }
 compare.onpointermove=e=>{if(compare.hasPointerCapture(e.pointerId))moveDivider(e)}
 
-window.addEventListener('frame-lang',()=>{range.oninput();reveal();Array.from(times.children).forEach((el,i)=>el.textContent=Frame.t(['Rose dusk','Apricot evening','Blue hour','Winter light'][i]))})
+window.addEventListener('frame-lang',()=>{range.oninput();reveal();Array.from(times.children).forEach((el,i)=>{
+ el.textContent=Frame.t(evenings[i])
+ if(el.getAttribute('aria-pressed')==='true')bay.alt=el.textContent
+})})
