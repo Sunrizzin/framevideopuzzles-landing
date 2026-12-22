@@ -22,14 +22,14 @@ const Frame=(()=>{
   const lower=value.toLowerCase()
   const exact=Object.keys(dictionary).find(k=>k.toLowerCase()===lower)
   if(exact)return exact
-  if(/^zh-(tw|hk|mo|hant)/.test(lower))return 'zh-Hant'
+  if(/^zh(-|$)/.test(lower))return /^zh-(tw|hk|mo|hant)(-|$)/.test(lower)?'zh-Hant':'zh-Hans'
   const root=lower.split('-')[0]
   if(Object.hasOwn(dictionary,root))return root
  }
  function preferred(){
   const link=matchLocale(new URLSearchParams(location.search).get('lang'))
   if(link)return link
-  const visit=get('visitLanguage',null)
+  const visit=matchLocale(get('visitLanguage',null))
   if(visit)return visit
   try{
    const stored=matchLocale(localStorage.getItem('frame.language'))
@@ -68,7 +68,7 @@ const Frame=(()=>{
   }catch{language.value=api.lang;return}
   if(code!==language.value)return
   strings=data;api.lang=code
-  root.lang=code;root.dir=['ar','he','ur'].includes(code)?'rtl':'ltr'
+  root.lang=code==='en'?'en-US':code;root.dir=['ar','he','ur'].includes(code)?'rtl':'ltr'
   document.title=t(originalTitle)
   for(const [node,original] of texts)node.nodeValue=original.replace(original.trim(),()=>t(original.trim()))
   for(const [el,key,value] of attrs)el.setAttribute(key,t(value))
