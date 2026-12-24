@@ -56,7 +56,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()})
   one('#watch').addEventListener('click',()=>audio.pause())
   const final=one('#beacon')
-  one('#prelaunch .social').append(...Array.from(footer.querySelectorAll('.social a'),link=>link.cloneNode(true)))
+  one('#homecoming .social').append(...Array.from(footer.querySelectorAll('.social a'),link=>link.cloneNode(true)))
   const ending=one('#homecoming')
   // Frame 195 at 30 fps is the first frame with the beacon switched on.
   let seen=false

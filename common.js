@@ -24,6 +24,7 @@ const Frame=(()=>{
   if(exact)return exact
   if(/^zh(-|$)/.test(lower))return /^zh-(tw|hk|mo|hant)(-|$)/.test(lower)?'zh-Hant':'zh-Hans'
   const root=lower.split('-')[0]
+  if(root==='no')return 'nb'
   if(Object.hasOwn(dictionary,root))return root
  }
  function preferred(){
@@ -203,13 +204,5 @@ const Frame=(()=>{
    interrupted.clear()
   }
  })
- const store=document.querySelector('#store')
- // Supply both values only once the store listing and official localized badge are available.
- const listing={url:'',badge:''}
- if(store&&listing.url.startsWith('https://apps.apple.com/')&&listing.badge){
- const a=document.createElement('a'),img=new Image()
- a.href=listing.url;img.alt='Download on the App Store';img.src=listing.badge
- img.onload=()=>{img.width=155;a.append(img);store.append(a);document.querySelector('#prelaunch').hidden=true}
- }
  return api
 })()
